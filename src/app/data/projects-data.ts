@@ -659,7 +659,7 @@ export const PROJECTS: ProjectDetails[] = [
             versionBadge: 'v2.0',
             accentColor: 'amber',
             distributionBadge: 'Public Project',
-            distributionIcon: 'fa-solid fa-lock',
+            distributionIcon: 'fa-solid fa-globe',
             brandIcon: 'projects/socialscope/app-icon.svg',
             wordmark: 'projects/socialscope/wordmark.svg',
             heroBanner: 'projects/socialscope/visuals/studio-hero.webp',

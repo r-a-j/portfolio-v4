@@ -8,7 +8,7 @@
 
 - **Framework:** Angular 22 (standalone components, `OnPush` change detection, signals, `@angular/build`)
 - **Styling:** Tailwind CSS 4 (`@tailwindcss/postcss`) + SCSS + FontAwesome Free 7
-- **Content:** `ngx-markdown` for open-source GitHub READMEs + custom interactive `app-project-showcase` for closed-source flagship products
+- **Content:** GitHub README rendering, structured project case studies, and custom media-rich `app-project-showcase` pages
 - **Tooling:** `pnpm` 10, TypeScript 6, ESLint 10 (`angular-eslint` 22)
 - **Deployment:** Automated GitHub Actions → Vercel Production on push to `master`
 
@@ -80,12 +80,13 @@ pnpm ng generate service services/my-service
 
 ---
 
-## Project Showcase Modes
+## Project Detail Modes
 
 Projects are defined in `src/app/data/projects-data.ts`:
 
-- **Open-source projects** provide `githubLink` and `githubReadmeUrl` and render their live GitHub README via `ngx-markdown`.
-- **Closed-source flagship products** (such as **CineScope**) omit `githubLink`/`githubReadmeUrl` and define `statusBadge`, `externalLinks`, and `showcase` to render the interactive `app-project-showcase` view (hero banner, metrics, lightbox screenshot gallery, capability cards, and high-level architecture).
+- **README-backed pages** provide `githubLink` and `githubReadmeUrl` to render repository documentation with `ngx-markdown`.
+- **Case studies** use structured data for project context, contribution, methods, results, and figures.
+- **Custom showcases** use `statusBadge`, `externalLinks`, and `showcase` for a media-rich project page with metrics, video, screenshots, capabilities, and architecture. They work for both private products and open-source projects: CineScope is the app, while CineScope Recommender Lab is a separate local research tool.
 
 ---
 

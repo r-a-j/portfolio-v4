@@ -7,6 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { RouterLink } from '@angular/router';
 import {
   ProjectDetails,
   ProjectShowcase,
@@ -14,7 +15,7 @@ import {
 
 @Component({
   selector: 'app-project-showcase',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './project-showcase.component.html',
   styleUrl: './project-showcase.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

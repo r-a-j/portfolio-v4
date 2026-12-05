@@ -8,7 +8,7 @@
             Selected Projects
           </h2>
           <p class="mt-2 mb-0 text-sm text-ink-secondary">
-            Computer vision systems, full-stack products, and Bayesian modeling work.
+            Computer vision, recommendation systems, applied AI, and statistical modeling.
           </p>
         </div>
         <a routerLink="/projects" class="archive-link">
@@ -23,7 +23,7 @@
             Projects
           </h1>
           <p class="mt-2 mb-0 text-sm sm:text-base text-ink-secondary max-w-2xl">
-            Computer vision systems, applied AI apps, and Bayesian statistics research.
+            Computer vision, recommendation systems, applied AI, and statistical modeling.
           </p>
         </div>
         <span class="text-xs font-mono-meta text-ink-muted">
@@ -123,17 +123,19 @@
                   class="project-card__img"
                 />
               }
-              <span class="project-card__meta-pill">
-                {{ project.category }} · {{ project.year }}
-              </span>
-              @if (project.statusBadge) {
-                <span
-                  class="project-card__status"
-                  [class.project-card__status--wip]="project.statusBadge === 'In Development' || project.statusBadge.startsWith('Coming Soon')"
-                >
-                  {{ project.statusBadge }}
+              <div class="project-card__badges">
+                <span class="project-card__meta-pill">
+                  {{ project.category }} · {{ project.year }}
                 </span>
-              }
+                @if (project.statusBadge) {
+                  <span
+                    class="project-card__status"
+                    [class.project-card__status--wip]="project.statusBadge === 'In Development' || project.statusBadge.startsWith('Coming Soon')"
+                  >
+                    {{ project.statusBadge }}
+                  </span>
+                }
+              </div>
             </div>
 
             <!-- Structured Editorial Card Body -->

@@ -55,6 +55,15 @@ export interface ProjectShowcaseDemoVideo {
     chapters?: ProjectShowcaseDemoChapter[];
 }
 
+export interface ProjectShowcaseRelatedProject {
+    id: string;
+    eyebrow: string;
+    title: string;
+    description: string;
+    ctaLabel: string;
+    icon?: string;
+}
+
 export interface ProjectShowcase {
     tagline: string;
     versionBadge?: string;
@@ -85,6 +94,7 @@ export interface ProjectShowcase {
     highlights: ProjectShowcaseHighlight[];
     architectureIntro?: string;
     architecture: ProjectShowcaseArchitectureLayer[];
+    relatedProject?: ProjectShowcaseRelatedProject;
     availabilityHeading?: string;
     availabilityIcon?: string;
     availabilityNote?: string;

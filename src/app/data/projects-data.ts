@@ -221,6 +221,7 @@ export const PROJECTS: ProjectDetails[] = [
         showcase: {
             tagline: 'Movie & TV Discovery, AI Search, and Local Watchlist App for Android & Web',
             versionBadge: 'v2.1.5',
+            accentColor: 'crimson',
             brandIcon: 'projects/cinescope/app-icon.png',
             wordmark: 'projects/cinescope/wordmark.svg',
             heroBanner: 'projects/cinescope/visuals/inbox-hero.png',
@@ -401,8 +402,220 @@ export const PROJECTS: ProjectDetails[] = [
                     technologies: ['Play App Signing', 'CI/CD', 'Vercel', 'Docusaurus'],
                 },
             ],
+            relatedProject: {
+                id: 'cinescope-recommender-lab',
+                eyebrow: 'Related Project · Open Source',
+                title: 'CineScope Recommender Lab',
+                description:
+                    'Separate local Python tool for TMDB ingestion, hybrid ranking experiments, and 3D title clustering. Can import CineScope JSON backups locally.',
+                ctaLabel: 'Open Recommender Lab',
+                icon: 'fa-solid fa-flask',
+            },
             availabilityNote:
                 'CineScope is a closed-source product available live on the web and in Google Play Closed Testing. Source code and backend infrastructure remain private.',
+        },
+    },
+    {
+        id: 'cinescope-recommender-lab',
+        title: 'CineScope Recommender Lab',
+        description:
+            'A local Python workbench for TMDB inventory ingestion, hybrid movie/TV recommendation experiments, clustering, and catalog integrity checks. Separate from CineScope\'s production app.',
+        thumbnail: 'projects/cinescope-recommender-lab/cinescope-recommender-lab_thumb.jpg',
+        statusBadge: 'Open Source • Research Tool',
+        githubLink:
+            'https://github.com/r-a-j/cinescope-stubs/tree/master/recommender-clustering',
+        externalLinks: [
+            {
+                label: 'View Repository',
+                url: 'https://github.com/r-a-j/cinescope-stubs/tree/master/recommender-clustering',
+                icon: 'fa-brands fa-github',
+                style: 'primary',
+            },
+        ],
+        techStack: [
+            'Python',
+            'scikit-learn',
+            'HDBSCAN',
+            'UMAP',
+            'SQLite',
+            'TF-IDF/LSA',
+            'WebGL2',
+            'TMDB API',
+        ],
+        rating: 5,
+        category: 'Recommendation Systems',
+        year: 2026,
+        language: 'Python',
+        showcase: {
+            tagline:
+                'A research workbench for tracing the path from catalog records to recommendations.',
+            versionBadge: 'v0.3.0',
+            accentColor: 'crimson',
+            distributionBadge: 'Open-Source Python Research Tool',
+            distributionIcon: 'fa-brands fa-python',
+            wordmark: 'projects/cinescope/wordmark.svg',
+            wordmarkSuffix: 'Recommender Lab',
+            heroBanner: 'projects/cinescope/visuals/inbox-hero.png',
+            brandIcon: 'projects/cinescope/app-icon.png',
+            demoVideo: {
+                src: 'projects/cinescope-recommender-lab/demo/cluster-map-3d-demo.mp4',
+                poster:
+                    'projects/cinescope-recommender-lab/demo/cluster-map-demo-poster.jpg',
+                heading: 'Explore the 3D Cluster Map',
+                description:
+                    'A 46-second capture of the interactive title projection, clustering controls, and hover inspection. This video demonstrates clustering, not recommendation results.',
+                duration: '46 sec',
+                resolution: '1040 x 790',
+                chapters: [
+                    { step: '01', label: 'Choose clustering controls' },
+                    { step: '02', label: 'Explore the 3D projection' },
+                    { step: '03', label: 'Inspect titles in the map' },
+                ],
+            },
+            screenshotLayout: 'desktop',
+            overview:
+                'A local Python research system for studying recommendation signals against movie and TV metadata. It synchronizes seven TMDB ID inventories, enriches records into SQLite, imports optional CineScope library backups locally, and exposes recommendation and clustering experiments through a browser dashboard. This is a companion research tool, not the recommendation service used by the CineScope app.',
+            metrics: [
+                {
+                    value: '157K+',
+                    label: 'Titles in a Captured Cluster Run',
+                    detail:
+                        'One recorded dataset snapshot shown in the gallery, not a throughput benchmark or a guaranteed processing limit.',
+                    icon: 'fa-solid fa-cubes',
+                },
+                {
+                    value: '7',
+                    label: 'TMDB ID Inventories',
+                    detail:
+                        'Daily Movie, TV, People, Collections, Networks, Keywords, and Production Company exports.',
+                    icon: 'fa-solid fa-layer-group',
+                },
+                {
+                    value: '5',
+                    label: 'Recommendation Workflows',
+                    detail:
+                        'Personal picks, themed lanes, watchlist ranking, similar-title retrieval, and semantic vibe search.',
+                    icon: 'fa-solid fa-ranking-star',
+                },
+                {
+                    value: '2',
+                    label: 'Media Types',
+                    detail:
+                        'Movie and TV records have separate extraction and eligibility rules.',
+                    icon: 'fa-solid fa-film',
+                },
+            ],
+            screenshotsHeading: 'Inside the Recommender Lab',
+            screenshotsIntro:
+                'Captured dashboard views show the ingestion controls, ranking workflows, and clustering output. Counts and results are dataset snapshots.',
+            screenshots: [
+                {
+                    src: 'projects/cinescope-recommender-lab/screenshots/ingestion-exports.png',
+                    badge: 'Data pipeline',
+                    title: 'Inventory Ingestion & Recovery',
+                    caption:
+                        'Seven TMDB exports, extraction controls, run status, integrity checks, and failed-record recovery in one dashboard view.',
+                },
+                {
+                    src: 'projects/cinescope-recommender-lab/screenshots/recommendation-lanes.png',
+                    badge: 'Recommendation ranking',
+                    title: 'Themed Recommendation Lanes',
+                    caption:
+                        'Ranked movie and TV candidates grouped by themes, with match scores and seed-title context.',
+                },
+                {
+                    src: 'projects/cinescope-recommender-lab/screenshots/similar-title-results.png',
+                    badge: 'Item-to-item retrieval',
+                    title: 'Similar Titles for a Selected Record',
+                    caption:
+                        'Neighbor candidates and their match explanations are shown alongside the selected title details.',
+                },
+                {
+                    src: 'projects/cinescope-recommender-lab/demo/cluster-map-demo-poster.jpg',
+                    badge: 'Clustering · Captured run',
+                    title: '3D Movie & TV Projection',
+                    caption:
+                        'A captured run visualizes about 157K titles across 96 MiniBatchKMeans clusters. Silhouette is sampled and is a clustering diagnostic, not a recommendation-quality measure.',
+                },
+            ],
+            highlightsHeading: 'What the Lab Makes Inspectable',
+            highlightsIntro:
+                'The dashboard exposes data coverage, feature choices, effective algorithms, and recommendation results instead of presenting a ranking as a black box.',
+            highlights: [
+                {
+                    title: 'Inventory Ingestion & Recovery',
+                    description:
+                        'Compares daily export snapshots, tracks enrichment by media type and TMDB ID, and separates missing, pending, failed, not-found, and excluded records.',
+                    icon: 'fa-solid fa-arrows-rotate',
+                    tags: ['TMDB exports', 'SQLite', 'Retry & resume'],
+                },
+                {
+                    title: 'Hybrid Recommendation Experiments',
+                    description:
+                        'Combines text and metadata signals (including genres, keywords, credits, graph links, and local taste signals) across five recommendation workflows.',
+                    icon: 'fa-solid fa-ranking-star',
+                    tags: ['TF-IDF/LSA', 'Metadata', 'Match explanations'],
+                },
+                {
+                    title: 'Clustering With Explicit Trade-offs',
+                    description:
+                        'Auto mode uses HDBSCAN up to 30,000 records and MiniBatchKMeans above that; explicit K-Means switches to MiniBatchKMeans above 4,000. The dashboard records the effective algorithm and projects results in 3D.',
+                    icon: 'fa-solid fa-diagram-project',
+                    tags: ['HDBSCAN', 'MiniBatchKMeans', 'WebGL2'],
+                },
+                {
+                    title: 'Evaluation With Clear Boundaries',
+                    description:
+                        'Keeps run settings and sampled silhouette diagnostics visible, while distinguishing cluster separation from recommendation quality.',
+                    icon: 'fa-solid fa-chart-line',
+                    tags: ['Run diagnostics', 'Sampled silhouette', 'Offline research'],
+                },
+            ],
+            architectureIntro:
+                'A local research pipeline that keeps inventory state, optional user-library signals, and experiment outputs inspectable across each stage.',
+            architecture: [
+                {
+                    layer: '01 · Data Sources',
+                    title: 'TMDB Inventories & Metadata',
+                    description:
+                        'Downloads daily ID exports, compares inventory changes, and enriches Movie and TV records through paced, retryable requests.',
+                    technologies: ['TMDB API', 'Seven exports', 'Retryable ingestion'],
+                },
+                {
+                    layer: '02 · Catalog & State',
+                    title: 'SQLite Catalog and Run Tracking',
+                    description:
+                        'Stores records by (media_type, tmdb_id), export snapshots, enrichment outcomes, and operation history. Optional CineScope backups are imported locally.',
+                    technologies: ['SQLite', 'ID-level status', 'Local backup import'],
+                },
+                {
+                    layer: '03 · Features & Ranking',
+                    title: 'Text, Metadata, and User Signals',
+                    description:
+                        'Builds text and structured features from synopsis/review text, genres, keywords, credits, TMDB links, and locally imported taste signals.',
+                    technologies: ['TF-IDF/LSA', 'scikit-learn', 'Hybrid scoring'],
+                },
+                {
+                    layer: '04 · Analysis & Interface',
+                    title: 'Clustering and Local Dashboard',
+                    description:
+                        'Runs density or centroid-based clustering, projects titles into an interactive 3D view, and exposes recommendation results and run diagnostics in the browser.',
+                    technologies: ['HDBSCAN', 'UMAP', 'MiniBatchKMeans', 'WebGL2'],
+                },
+            ],
+            relatedProject: {
+                id: 'cine-scope',
+                eyebrow: 'Related Project · Live Web & Play Beta',
+                title: 'CineScope',
+                description:
+                    'Android and Web movie discovery app with Gemini search, share-to-inbox capture, and local RxDB watchlists. Its JSON backups can be imported here.',
+                ctaLabel: 'Open CineScope',
+                icon: 'fa-solid fa-film',
+            },
+            availabilityHeading: 'Scope & Local Setup',
+            availabilityIcon: 'fa-solid fa-flask',
+            availabilityNote:
+                'Runs locally on Python 3.11+ with a TMDB read key for export downloads and metadata enrichment. Feature matrices are built in memory and silhouette is sampled. Does not include a serving API, online learning, or A/B testing.',
         },
     },
     {

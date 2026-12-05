@@ -2,6 +2,7 @@
   <!-- Hero Banner -->
   <section
     class="showcase-hero"
+    [class.showcase-hero--crimson]="showcase().accentColor === 'crimson'"
     [class.showcase-hero--indigo]="showcase().accentColor === 'indigo'"
     [class.showcase-hero--amber]="showcase().accentColor === 'amber'"
   >
@@ -44,7 +45,7 @@
           @if (showcase().brandIcon || project().thumbnail) {
             <img
               [src]="showcase().brandIcon || project().thumbnail"
-              [alt]="project().title + ' app icon'"
+              [alt]="project().title + ' project mark'"
               class="w-18 h-18 sm:w-20 sm:h-20 rounded-[20px] object-cover bg-black border border-white/20 shrink-0"
               [class.brand-icon--indigo]="showcase().accentColor === 'indigo'"
               [class.brand-icon--amber]="showcase().accentColor === 'amber'"
@@ -67,7 +68,10 @@
                 @if (showcase().wordmarkSuffix) {
                   <span
                     aria-hidden="true"
-                    class="text-2xl sm:text-3xl font-bold tracking-tight text-indigo-200/95 leading-none"
+                    class="wordmark-suffix"
+                    [class.wordmark-suffix--crimson]="!showcase().accentColor || showcase().accentColor === 'crimson'"
+                    [class.wordmark-suffix--indigo]="showcase().accentColor === 'indigo'"
+                    [class.wordmark-suffix--amber]="showcase().accentColor === 'amber'"
                   >
                     {{ showcase().wordmarkSuffix }}
                   </span>
@@ -130,7 +134,7 @@
   </section>
 
   <!-- Key Metrics -->
-  <section aria-label="Key product highlights">
+  <section aria-label="Key project highlights">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       @for (metric of showcase().metrics; track metric.label) {
         <div class="surface-card rounded-2xl p-5">
@@ -147,7 +151,7 @@
 
   <!-- Featured HD Walkthrough Video -->
   @if (showcase().demoVideo; as video) {
-    <section class="video-panel" aria-label="Product walkthrough video">
+    <section class="video-panel" aria-label="Project walkthrough video">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
         <div class="max-w-2xl">
           <h2 class="section-heading m-0 text-2xl sm:text-3xl">
@@ -191,7 +195,13 @@
       </div>
 
       @if (video.chapters?.length) {
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+        <div
+          class="grid gap-3 mt-5"
+          [class.grid-cols-1]="video.chapters!.length === 3"
+          [class.sm:grid-cols-3]="video.chapters!.length === 3"
+          [class.grid-cols-2]="video.chapters!.length !== 3"
+          [class.lg:grid-cols-4]="video.chapters!.length !== 3"
+        >
           @for (ch of video.chapters; track ch.step) {
             <div class="video-chapter">
               <span class="video-chapter__step font-mono-meta">{{ ch.step }}</span>
@@ -332,7 +342,10 @@
       </div>
 
       @if (showcase().screenshotLayout === 'desktop') {
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 gap-5"
+          [class.lg:grid-cols-3]="showcase().screenshots.length !== 2 && showcase().screenshots.length !== 4"
+        >
           @for (shot of showcase().screenshots; track shot.src; let idx = $index) {
             <button
               type="button"
@@ -453,7 +466,10 @@
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div
+      class="grid grid-cols-1 md:grid-cols-2 gap-5"
+      [class.lg:grid-cols-3]="showcase().highlights.length !== 2 && showcase().highlights.length !== 4"
+    >
       @for (feature of showcase().highlights; track feature.title) {
         <div class="surface-card flex flex-col rounded-2xl p-5">
           <div class="flex items-center gap-3 mb-3">
@@ -513,11 +529,40 @@
     </div>
   </section>
 
+  <!-- Companion Project Callout -->
+  @if (showcase().relatedProject; as related) {
+    <section
+      class="surface-card flex flex-wrap items-center justify-between gap-5 p-6 sm:p-7 rounded-2xl"
+      aria-label="Companion project"
+    >
+      <div class="flex items-start gap-4 max-w-2xl">
+        <div class="icon-badge w-10 h-10 rounded-xl flex items-center justify-center shrink-0" aria-hidden="true">
+          <i [class]="related.icon || 'fa-solid fa-link'"></i>
+        </div>
+        <div>
+          <span class="block text-[0.7rem] font-mono-meta font-semibold uppercase tracking-wider text-ink-muted">
+            {{ related.eyebrow }}
+          </span>
+          <h3 class="mt-1 mb-0 text-base font-bold text-ink">{{ related.title }}</h3>
+          <p class="mt-1 mb-0 text-sm leading-relaxed text-ink-secondary">{{ related.description }}</p>
+        </div>
+      </div>
+
+      <a
+        [routerLink]="['/project-details', related.id]"
+        class="footer-link footer-link--primary"
+      >
+        {{ related.ctaLabel }}
+        <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+      </a>
+    </section>
+  }
+
   <!-- Availability / Privacy Footer Callout -->
   @if (showcase().availabilityNote) {
     <section
       class="surface-card flex flex-wrap items-center justify-between gap-5 p-6 sm:p-7 rounded-2xl"
-      aria-label="Availability and source privacy"
+      aria-label="Project availability and scope"
     >
       <div class="flex items-start gap-4 max-w-2xl">
         <div class="icon-badge w-10 h-10 rounded-xl flex items-center justify-center shrink-0" aria-hidden="true">

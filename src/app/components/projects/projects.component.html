@@ -46,29 +46,125 @@
             />
           </div>
 
-          <select
-            class="filter-select w-full md:w-auto"
-            [value]="activeYear()"
-            (change)="onYearChange($event)"
-            aria-label="Filter by year"
-          >
-            <option value="">All Years</option>
-            @for (yr of years; track yr) {
-              <option [value]="yr">{{ yr }}</option>
-            }
-          </select>
+          <!-- Year Custom Dropdown -->
+          <div class="filter-dropdown w-full md:w-auto">
+            <button
+              type="button"
+              class="filter-trigger w-full md:w-auto"
+              [class.is-open]="openDropdown() === 'year'"
+              [class.is-filtered]="activeYear() !== ''"
+              (click)="toggleDropdown('year', $event)"
+              aria-haspopup="listbox"
+              [attr.aria-expanded]="openDropdown() === 'year'"
+              aria-label="Filter by year"
+            >
+              <span class="filter-trigger__label">
+                <i class="fa-regular fa-calendar filter-trigger__icon" aria-hidden="true"></i>
+                {{ activeYear() || 'All Years' }}
+              </span>
+              <i class="fa-solid fa-chevron-down filter-trigger__chevron" aria-hidden="true"></i>
+            </button>
 
-          <select
-            class="filter-select w-full md:w-auto"
-            [value]="activeLanguage()"
-            (change)="onLanguageChange($event)"
-            aria-label="Filter by language"
-          >
-            <option value="">All Languages</option>
-            @for (lang of languages; track lang) {
-              <option [value]="lang">{{ lang }}</option>
+            @if (openDropdown() === 'year') {
+              <div class="filter-menu" role="listbox" aria-label="Select year">
+                <button
+                  type="button"
+                  role="option"
+                  class="filter-option"
+                  [class.is-active]="activeYear() === ''"
+                  [attr.aria-selected]="activeYear() === ''"
+                  (click)="selectYear('')"
+                >
+                  <span>All Years</span>
+                  @if (activeYear() === '') {
+                    <i class="fa-solid fa-check filter-option__check" aria-hidden="true"></i>
+                  }
+                </button>
+                @for (yr of years; track yr) {
+                  <button
+                    type="button"
+                    role="option"
+                    class="filter-option"
+                    [class.is-active]="activeYear() === yr"
+                    [attr.aria-selected]="activeYear() === yr"
+                    (click)="selectYear(yr)"
+                  >
+                    <span>{{ yr }}</span>
+                    @if (activeYear() === yr) {
+                      <i class="fa-solid fa-check filter-option__check" aria-hidden="true"></i>
+                    }
+                  </button>
+                }
+              </div>
             }
-          </select>
+          </div>
+
+          <!-- Language Custom Dropdown -->
+          <div class="filter-dropdown w-full md:w-auto">
+            <button
+              type="button"
+              class="filter-trigger w-full md:w-auto"
+              [class.is-open]="openDropdown() === 'language'"
+              [class.is-filtered]="!!activeLanguage()"
+              (click)="toggleDropdown('language', $event)"
+              aria-haspopup="listbox"
+              [attr.aria-expanded]="openDropdown() === 'language'"
+              aria-label="Filter by language"
+            >
+              <span class="filter-trigger__label">
+                @if (activeLanguage() && languageIcons[activeLanguage()]; as langIcon) {
+                  <img [src]="langIcon" alt="" aria-hidden="true" class="filter-lang-icon" />
+                } @else {
+                  <i class="fa-solid fa-code filter-trigger__icon" aria-hidden="true"></i>
+                }
+                {{ activeLanguage() || 'All Languages' }}
+              </span>
+              <i class="fa-solid fa-chevron-down filter-trigger__chevron" aria-hidden="true"></i>
+            </button>
+
+            @if (openDropdown() === 'language') {
+              <div class="filter-menu" role="listbox" aria-label="Select language">
+                <button
+                  type="button"
+                  role="option"
+                  class="filter-option"
+                  [class.is-active]="!activeLanguage()"
+                  [attr.aria-selected]="!activeLanguage()"
+                  (click)="selectLanguage('')"
+                >
+                  <span class="filter-option__label">
+                    <i class="fa-solid fa-code filter-option__icon" aria-hidden="true"></i>
+                    <span>All Languages</span>
+                  </span>
+                  @if (!activeLanguage()) {
+                    <i class="fa-solid fa-check filter-option__check" aria-hidden="true"></i>
+                  }
+                </button>
+                @for (lang of languages; track lang) {
+                  <button
+                    type="button"
+                    role="option"
+                    class="filter-option"
+                    [class.is-active]="activeLanguage() === lang"
+                    [attr.aria-selected]="activeLanguage() === lang"
+                    (click)="selectLanguage(lang)"
+                  >
+                    <span class="filter-option__label">
+                      @if (languageIcons[lang]; as langIcon) {
+                        <img [src]="langIcon" alt="" aria-hidden="true" class="filter-lang-icon" />
+                      } @else {
+                        <i class="fa-solid fa-code filter-option__icon" aria-hidden="true"></i>
+                      }
+                      <span>{{ lang }}</span>
+                    </span>
+                    @if (activeLanguage() === lang) {
+                      <i class="fa-solid fa-check filter-option__check" aria-hidden="true"></i>
+                    }
+                  </button>
+                }
+              </div>
+            }
+          </div>
 
           @if (hasActiveFilters()) {
             <button type="button" class="reset-btn col-span-2 md:col-span-1 justify-center" (click)="resetFilters()">

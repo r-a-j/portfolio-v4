@@ -16,6 +16,10 @@ import { ProjectDetails } from '../../shared/types/project-details';
   templateUrl: './projects.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './projects.component.scss',
+  host: {
+    '(document:click)': 'closeDropdowns()',
+    '(document:keydown.escape)': 'closeDropdowns()',
+  },
 })
 export class ProjectsComponent {
   private router = inject(Router);
@@ -34,10 +38,18 @@ export class ProjectsComponent {
     new Set(this.allProjects.map((p) => p.language))
   ).sort();
 
+  readonly languageIcons: Record<string, string> = {
+    Kotlin: 'technologies/kotlin.svg',
+    Python: 'technologies/python.svg',
+    R: 'technologies/r.svg',
+    TypeScript: 'technologies/typescript.svg',
+  };
+
   readonly searchQuery = signal('');
   readonly activeCategory = signal('');
   readonly activeYear = signal<number | ''>('');
   readonly activeLanguage = signal('');
+  readonly openDropdown = signal<'year' | 'language' | null>(null);
 
   readonly hasActiveFilters = computed(
     () =>
@@ -90,14 +102,25 @@ export class ProjectsComponent {
     this.searchQuery.set(value);
   }
 
-  onYearChange(event: Event): void {
-    const raw = (event.target as HTMLSelectElement).value;
-    this.activeYear.set(raw ? Number(raw) : '');
+  toggleDropdown(menu: 'year' | 'language', event: Event): void {
+    event.stopPropagation();
+    this.openDropdown.update((current) => (current === menu ? null : menu));
   }
 
-  onLanguageChange(event: Event): void {
-    const raw = (event.target as HTMLSelectElement).value;
-    this.activeLanguage.set(raw);
+  closeDropdowns(): void {
+    if (this.openDropdown() !== null) {
+      this.openDropdown.set(null);
+    }
+  }
+
+  selectYear(year: number | ''): void {
+    this.activeYear.set(year);
+    this.openDropdown.set(null);
+  }
+
+  selectLanguage(lang: string): void {
+    this.activeLanguage.set(lang);
+    this.openDropdown.set(null);
   }
 
   filterByCategory(cat: string): void {
@@ -109,6 +132,7 @@ export class ProjectsComponent {
     this.activeCategory.set('');
     this.activeYear.set('');
     this.activeLanguage.set('');
+    this.openDropdown.set(null);
   }
 
   viewProject(projectId: string): void {

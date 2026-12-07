@@ -512,7 +512,6 @@ export const PROJECTS: ProjectDetails[] = [
             screenshotsHeading: 'Inside the Recommender Lab',
             screenshotsIntro:
                 'Captured dashboard views show the ingestion controls, ranking workflows, and clustering output. Counts and results are dataset snapshots.',
-            screenshotsHeading: 'Inside CineScope',
             screenshots: [
                 {
                     src: 'projects/cinescope-recommender-lab/screenshots/ingestion-exports.png',
@@ -698,7 +697,6 @@ export const PROJECTS: ProjectDetails[] = [
             screenshotsHeading: 'Inside the Vault',
             screenshotsIntro:
                 'Screens captured directly from Kosh v2.0 on Android across Obsidian, Aero Glass, and Sand themes. Select any screen to inspect full-resolution detail.',
-            screenshotsHeading: 'Inside CineScope',
             screenshots: [
                 {
                     src: 'projects/kosh/screenshots/01-obsidian-vault.webp',
@@ -930,7 +928,6 @@ export const PROJECTS: ProjectDetails[] = [
             screenshotsHeading: 'Inside the Studio',
             screenshotsIntro:
                 'Six screens from the eBay walkthrough. Click any image to view full size.',
-            screenshotsHeading: 'Inside CineScope',
             screenshots: [
                 {
                     src: 'projects/socialscope/screenshots/01-upload.webp',

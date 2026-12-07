@@ -169,6 +169,22 @@
     overflow: hidden;
     background: #0b0b0c;
     border-bottom: 1px solid var(--border-subtle);
+
+    &--has-status::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 48%;
+      background: linear-gradient(
+        180deg,
+        var(--overlay-bg) 0%,
+        rgba(0, 0, 0, 0.14) 55%,
+        transparent 100%
+      );
+      opacity: 0.62;
+      pointer-events: none;
+      z-index: 1;
+    }
   }
 
   &__img {
@@ -179,58 +195,63 @@
     transition: transform 0.3s ease;
   }
 
-  &__badges {
+  &__status {
     position: absolute;
     top: 0.65rem;
-    left: 0.65rem;
     right: 0.65rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.4rem;
-    pointer-events: none;
-  }
-
-  &__meta-pill {
-    padding: 0.22rem 0.6rem;
-    border-radius: 6px;
-    background: rgba(12, 12, 13, 0.84);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #e4e4e7;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.68rem;
-    font-weight: 500;
-    max-width: 100%;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  &__status {
-    padding: 0.22rem 0.6rem;
-    border-radius: 6px;
-    background: rgba(16, 185, 129, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #052e16;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--status-green-border);
+    color: var(--text-primary);
     font-family: "JetBrains Mono", monospace;
     font-size: 0.66rem;
-    font-weight: 700;
-    margin-left: auto;
+    font-weight: 600;
+    line-height: 1.2;
     white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
+    pointer-events: none;
 
     &--wip {
-      background: rgba(245, 158, 11, 0.9);
-      color: #451a03;
+      border-color: var(--award-border);
+
+      .project-card__status-dot {
+        background: var(--award-text);
+        box-shadow: 0 0 8px var(--award-border);
+      }
     }
+  }
+
+  &__status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--status-green);
+    box-shadow: 0 0 8px var(--status-green);
+    flex-shrink: 0;
   }
 
   &__body {
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 1.25rem;
+    padding: 1.15rem 1.25rem 1.25rem;
     gap: 1rem;
+  }
+
+  &__meta {
+    margin: 0 0 0.35rem;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.01em;
   }
 
   &__title {

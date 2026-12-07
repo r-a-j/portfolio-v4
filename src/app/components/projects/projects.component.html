@@ -113,8 +113,8 @@
             (click)="viewProject(project.id)"
             (keyup.enter)="viewProject(project.id)"
           >
-            <!-- Clean Unobstructed 16:9 Media Header -->
-            <div class="project-card__media">
+            <!-- Clean 16:9 Media Header -->
+            <div class="project-card__media" [class.project-card__media--has-status]="!!project.statusBadge">
               @if (project.thumbnail) {
                 <img
                   [src]="project.thumbnail"
@@ -123,24 +123,23 @@
                   class="project-card__img"
                 />
               }
-              <div class="project-card__badges">
-                <span class="project-card__meta-pill">
-                  {{ project.category }} · {{ project.year }}
+              @if (project.statusBadge) {
+                <span
+                  class="project-card__status"
+                  [class.project-card__status--wip]="project.statusBadge === 'In Development' || project.statusBadge.startsWith('Coming Soon')"
+                >
+                  <span class="project-card__status-dot" aria-hidden="true"></span>
+                  {{ project.statusBadge }}
                 </span>
-                @if (project.statusBadge) {
-                  <span
-                    class="project-card__status"
-                    [class.project-card__status--wip]="project.statusBadge === 'In Development' || project.statusBadge.startsWith('Coming Soon')"
-                  >
-                    {{ project.statusBadge }}
-                  </span>
-                }
-              </div>
+              }
             </div>
 
             <!-- Structured Editorial Card Body -->
             <div class="project-card__body">
               <div>
+                <div class="project-card__meta">
+                  {{ project.category }} · {{ project.year }}
+                </div>
                 <h3 [id]="'title-' + project.id" class="project-card__title">
                   {{ project.title }}
                 </h3>

@@ -14,7 +14,7 @@
     x="2"
     y="37"
     fill="url(#ssWordGrad)"
-    font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+    font-family="'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif"
     font-size="35"
     font-weight="700"
     letter-spacing="4.2"

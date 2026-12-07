@@ -114,26 +114,22 @@
 .wordmark-suffix {
   display: inline-flex;
   align-items: center;
-  font-weight: 700;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
   line-height: 1;
 
   &--indigo {
     color: rgba(199, 210, 254, 0.95);
-    font-size: 1.75rem;
-    letter-spacing: -0.02em;
   }
 
   &--crimson {
     color: #f8fafc;
-    font-size: 1.5rem;
-    letter-spacing: -0.02em;
     text-shadow: 0 2px 16px rgba(202, 8, 18, 0.35);
   }
 
   &--amber {
     color: #f6e3b8;
-    font-size: 1.5rem;
-    letter-spacing: -0.015em;
   }
 }
 
@@ -429,7 +425,7 @@
 
   &__step {
     font-size: 0.68rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--accent);
   }
 

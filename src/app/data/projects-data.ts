@@ -222,6 +222,8 @@ export const PROJECTS: ProjectDetails[] = [
             tagline: 'Movie & TV Discovery, AI Search, and Local Watchlist App for Android & Web',
             versionBadge: 'v2.1.5',
             accentColor: 'crimson',
+            distributionBadge: 'Android & Web · Private Source',
+            distributionIcon: 'fa-solid fa-shield-halved',
             brandIcon: 'projects/cinescope/app-icon.png',
             wordmark: 'projects/cinescope/wordmark.svg',
             heroBanner: 'projects/cinescope/visuals/inbox-hero.png',
@@ -263,6 +265,7 @@ export const PROJECTS: ProjectDetails[] = [
                     icon: 'fa-brands fa-android',
                 },
             ],
+            screenshotsHeading: 'Inside CineScope',
             screenshots: [
                 {
                     src: 'projects/cinescope/screenshots/02-discover.jpg',
@@ -374,28 +377,28 @@ export const PROJECTS: ProjectDetails[] = [
                 'Designed with a strict split between local personal state and stateless cloud APIs: your watchlists stay on-device while live search, streaming lookups, and Gemini inference run through a hardened serverless gateway.',
             architecture: [
                 {
-                    layer: 'Client & Android',
+                    layer: '01 · Client & Android',
                     title: 'Angular + Ionic App & Capacitor Plugins',
                     description:
                         'Standalone Angular frontend with reactive state, gesture triage, haptics, Android Share Intent ingestion, and Google Play Core in-app update bindings.',
                     technologies: ['Angular', 'Ionic', 'Capacitor', 'Android Java/Kotlin'],
                 },
                 {
-                    layer: 'Local Storage',
+                    layer: '02 · Local Storage',
                     title: 'On-Device RxDB Library Store',
                     description:
                         'RxDB collections persisted in IndexedDB provide fast filtering and sorting over saved watchlists and watched history, plus portable JSON import/export.',
                     technologies: ['RxDB', 'IndexedDB', 'RxJS', 'JSON Backup'],
                 },
                 {
-                    layer: 'API Proxy',
+                    layer: '03 · API Proxy',
                     title: 'Stateless AI & Metadata API',
                     description:
                         'Stateless serverless proxy handling origin allowlisting, client authentication, rate limiting, TMDB/OTT lookups, and Gemini extraction without storing user data.',
                     technologies: ['Serverless API', 'Google Gemini', 'TMDB', 'Rate Limiting'],
                 },
                 {
-                    layer: 'Build & Release',
+                    layer: '04 · Build & Release',
                     title: 'Signed Play Bundles & Public User Guide',
                     description:
                         'CI checks with linting and typechecking, Play App Signing for Android `.aab` releases, live Vercel web hosting, and a standalone user documentation site.',
@@ -411,6 +414,7 @@ export const PROJECTS: ProjectDetails[] = [
                 ctaLabel: 'Open Recommender Lab',
                 icon: 'fa-solid fa-flask',
             },
+            availabilityHeading: 'Availability & Source',
             availabilityNote:
                 'CineScope is a closed-source product available live on the web and in Google Play Closed Testing. Source code and backend infrastructure remain private.',
         },
@@ -451,7 +455,7 @@ export const PROJECTS: ProjectDetails[] = [
                 'A research workbench for tracing the path from catalog records to recommendations.',
             versionBadge: 'v0.3.0',
             accentColor: 'crimson',
-            distributionBadge: 'Open-Source Python Research Tool',
+            distributionBadge: 'Python Local Workbench',
             distributionIcon: 'fa-brands fa-python',
             wordmark: 'projects/cinescope/wordmark.svg',
             wordmarkSuffix: 'Recommender Lab',
@@ -464,8 +468,8 @@ export const PROJECTS: ProjectDetails[] = [
                 heading: 'Explore the 3D Cluster Map',
                 description:
                     'A 46-second capture of the interactive title projection, clustering controls, and hover inspection. This video demonstrates clustering, not recommendation results.',
-                duration: '46 sec',
-                resolution: '1040 x 790',
+                duration: '0:46',
+                resolution: '1040×790',
                 chapters: [
                     { step: '01', label: 'Choose clustering controls' },
                     { step: '02', label: 'Explore the 3D projection' },
@@ -508,6 +512,7 @@ export const PROJECTS: ProjectDetails[] = [
             screenshotsHeading: 'Inside the Recommender Lab',
             screenshotsIntro:
                 'Captured dashboard views show the ingestion controls, ranking workflows, and clustering output. Counts and results are dataset snapshots.',
+            screenshotsHeading: 'Inside CineScope',
             screenshots: [
                 {
                     src: 'projects/cinescope-recommender-lab/screenshots/ingestion-exports.png',
@@ -538,7 +543,7 @@ export const PROJECTS: ProjectDetails[] = [
                         'A captured run visualizes about 157K titles across 96 MiniBatchKMeans clusters. Silhouette is sampled and is a clustering diagnostic, not a recommendation-quality measure.',
                 },
             ],
-            highlightsHeading: 'What the Lab Makes Inspectable',
+            highlightsHeading: 'What the Lab Does',
             highlightsIntro:
                 'The dashboard exposes data coverage, feature choices, effective algorithms, and recommendation results instead of presenting a ranking as a black box.',
             highlights: [
@@ -623,7 +628,7 @@ export const PROJECTS: ProjectDetails[] = [
         title: 'Kosh (कोश)',
         description: 'Offline-first Android AI knowledge vault running local LLMs on-device via Google LiteRT (NPU/GPU/CPU), backed by AES-256-GCM sealed vaults, BIP39 recovery, and local SQLite FTS4 document RAG.',
         thumbnail: 'projects/kosh/kosh_thumb.webp',
-        statusBadge: 'Open Source • Android v2.0',
+        statusBadge: 'Open Source • Android',
         githubLink: 'https://github.com/r-a-j/kosh',
         githubReadmeUrl: 'https://raw.githubusercontent.com/r-a-j/kosh/refs/heads/main/README.md',
         externalLinks: [
@@ -655,8 +660,8 @@ export const PROJECTS: ProjectDetails[] = [
             tagline: 'Offline-First On-Device AI Vault & Local Second Brain for Android',
             versionBadge: 'v2.0.0',
             accentColor: 'indigo',
-            distributionBadge: 'Open-Source Android App',
-            distributionIcon: 'fa-brands fa-github',
+            distributionBadge: 'Kotlin & LiteRT',
+            distributionIcon: 'fa-brands fa-android',
             brandIcon: 'projects/kosh/app-icon.svg',
             wordmark: 'projects/kosh/wordmark.svg',
             wordmarkSuffix: 'कोश',
@@ -693,6 +698,7 @@ export const PROJECTS: ProjectDetails[] = [
             screenshotsHeading: 'Inside the Vault',
             screenshotsIntro:
                 'Screens captured directly from Kosh v2.0 on Android across Obsidian, Aero Glass, and Sand themes. Select any screen to inspect full-resolution detail.',
+            screenshotsHeading: 'Inside CineScope',
             screenshots: [
                 {
                     src: 'projects/kosh/screenshots/01-obsidian-vault.webp',
@@ -813,35 +819,35 @@ export const PROJECTS: ProjectDetails[] = [
                 'Structured across 72 Kotlin files separating Domain use cases, isolated native JNI delegates, SQLite v8 storage, and declarative Jetpack Compose UI.',
             architecture: [
                 {
-                    layer: 'UI & Rendering',
+                    layer: '01 · UI & Rendering',
                     title: 'Jetpack Compose MVI & Multi-Theme System',
                     description:
                         'Reactive StateFlow architecture driving custom Markdown, Thinking, Code, Checklist, and bundled offline KaTeX renderers with stabilized LazyColumn streaming and three native palettes.',
                     technologies: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Offline KaTeX'],
                 },
                 {
-                    layer: 'Neural Core',
+                    layer: '02 · Neural Core',
                     title: 'LiteRT & Qualcomm QNN Hexagon Delegate',
                     description:
                         'Agnostic AIProvider wrapping LiteRTModelProvider with JNI lifecycle synchronization, legacy jniLibs extraction for QNN NPU drivers, sliding-window context budgeting, and live telemetry HUD.',
                     technologies: ['Google LiteRT', 'Qualcomm QNN', 'JNI Guards', 'Coroutines Flow'],
                 },
                 {
-                    layer: 'Storage & RAG',
+                    layer: '03 · Storage & RAG',
                     title: 'SQLite v8 Vault, FTS4 Index & PDF Pipeline',
                     description:
                         'Relational SQLite schema with foreign-key cascades, corruption self-healing backup handler, FTS4 triggers over PDFBox text chunks, relational color tags, and persistent message feedback.',
                     technologies: ['SQLite v8', 'FTS4 Triggers', 'PDFBox-Android', 'Corruption Handler'],
                 },
                 {
-                    layer: 'Security & Agents',
+                    layer: '04 · Security & Agents',
                     title: 'AES-256-GCM Cryptography & Skill Sandbox',
                     description:
                         'Per-session ciphertexts backed by Android Keystore, DestroyableSecretKey memory zeroing, atomic AEAD backup verification, BIP39 recovery, and bounded 5-turn ReAct tool execution.',
                     technologies: ['AES-256-GCM', 'BIP39', 'BiometricPrompt', 'AgentLoopExecutor'],
                 },
             ],
-            availabilityHeading: 'Open Source & Privacy Promise',
+            availabilityHeading: 'Open Source & Privacy',
             availabilityIcon: 'fa-solid fa-shield-halved',
             availabilityNote:
                 'No telemetry, no analytics, and no mandatory cloud servers. Kosh v2.0 is open-source on GitHub with architectural documentation, NPU optimization guides, and a transparent zero-collection privacy policy.',
@@ -870,10 +876,10 @@ export const PROJECTS: ProjectDetails[] = [
         language: 'TypeScript',
         showcase: {
             tagline: 'From a single product photo to marketplace images and channel-ready listings.',
-            versionBadge: 'v2.0',
+            versionBadge: 'v2.0.0',
             accentColor: 'amber',
-            distributionBadge: 'Open-Source Web App',
-            distributionIcon: 'fa-brands fa-github',
+            distributionBadge: 'Angular & FastAPI',
+            distributionIcon: 'fa-solid fa-globe',
             brandIcon: 'projects/socialscope/app-icon.svg',
             wordmark: 'projects/socialscope/wordmark.svg',
             heroBanner: 'projects/socialscope/visuals/studio-hero.webp',
@@ -921,9 +927,10 @@ export const PROJECTS: ProjectDetails[] = [
                 ],
             },
             screenshotLayout: 'desktop',
-            screenshotsHeading: 'Inside the App',
+            screenshotsHeading: 'Inside the Studio',
             screenshotsIntro:
                 'Six screens from the eBay walkthrough. Click any image to view full size.',
+            screenshotsHeading: 'Inside CineScope',
             screenshots: [
                 {
                     src: 'projects/socialscope/screenshots/01-upload.webp',
@@ -981,7 +988,7 @@ export const PROJECTS: ProjectDetails[] = [
                         'Extracts structured fields from a photo or authorized Instagram Business post, scores required attributes for Amazon, Shopify, eBay, and Etsy, and outputs seller CSV rows and JSON.',
                 },
             ],
-            highlightsHeading: 'Key Features',
+            highlightsHeading: 'What Social Scope Does',
             highlightsIntro:
                 'Built as a three-step workflow: Products, Studio, and Listings.',
             highlights: [
@@ -1032,35 +1039,35 @@ export const PROJECTS: ProjectDetails[] = [
                 'Split into an Angular/Ionic client, a Python FastAPI backend, four marketplace validators, and swappable local or cloud image workers.',
             architecture: [
                 {
-                    layer: 'Client',
+                    layer: '01 · Client',
                     title: 'Angular 22 + Ionic 9 + Capacitor 8',
                     description:
                         'Web and mobile app with NgRx SignalStore, RxDB 17 IndexedDB tables (products, studio_assets, settings), client-side image resizing, and an ONNX Web Worker.',
                     technologies: ['Angular 22', 'Ionic 9', 'Capacitor 8', 'RxDB 17', 'NgRx SignalStore'],
                 },
                 {
-                    layer: 'Backend API',
+                    layer: '02 · Backend API',
                     title: 'Python 3.13 FastAPI',
                     description:
                         'Handles product extraction, prompt formatting, vision quality checks, Meta Instagram webhook verification, and live Server-Sent Events progress updates.',
                     technologies: ['Python 3.13', 'FastAPI', 'Pydantic v2', 'google-genai', 'SSE'],
                 },
                 {
-                    layer: 'Marketplace Rules',
+                    layer: '03 · Marketplace Rules',
                     title: 'Four Channel Validators',
                     description:
                         'Validates required fields, length limits, and item specifics, generates SKU and price suggestions, and formats CSV and JSON exports.',
                     technologies: ['Amazon', 'Shopify', 'eBay', 'Etsy', 'JSON Schema'],
                 },
                 {
-                    layer: 'Image Rendering',
+                    layer: '04 · Image Rendering',
                     title: 'Local ComfyUI (FLUX.1-Kontext) & Cloud Gemini',
                     description:
                         'Uses headless ComfyUI with FLUX.1-Kontext-dev GGUF and CPU-offloaded T5-FP8 on local 8 GB GPUs, or falls back to cloud Gemini rendering when deployed.',
                     technologies: ['FLUX.1-Kontext GGUF', 'ComfyUI API', 'Gemini Image', 'Pillow'],
                 },
             ],
-            availabilityHeading: 'Open Source on GitHub',
+            availabilityHeading: 'Open Source & Stack',
             availabilityIcon: 'fa-brands fa-github',
             availabilityNote:
                 'Social Scope is open-source on GitHub with the Angular/Ionic client, Python FastAPI backend, and four marketplace validators. The walkthrough video and screens above are captured directly from the v2 build.',

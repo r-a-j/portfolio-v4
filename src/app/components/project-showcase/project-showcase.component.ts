@@ -11,6 +11,7 @@ import { RouterLink } from '@angular/router';
 import {
   ProjectDetails,
   ProjectShowcase,
+  ProjectShowcaseSpotlight,
 } from '../../shared/types/project-details';
 
 @Component({
@@ -30,6 +31,7 @@ export class ProjectShowcaseComponent {
   readonly showcase = input.required<ProjectShowcase>();
 
   readonly activeScreenshotIndex = signal<number | null>(null);
+  readonly activeSpotlight = signal<ProjectShowcaseSpotlight | null>(null);
   readonly isLiveDemoActive = signal(false);
 
   readonly safeLiveDemoUrl = computed<SafeResourceUrl | null>(() => {
@@ -63,11 +65,18 @@ export class ProjectShowcaseComponent {
   }
 
   openLightbox(index: number): void {
+    this.activeSpotlight.set(null);
     this.activeScreenshotIndex.set(index);
+  }
+
+  openSpotlightLightbox(spotlight: ProjectShowcaseSpotlight): void {
+    this.activeScreenshotIndex.set(null);
+    this.activeSpotlight.set(spotlight);
   }
 
   closeLightbox(): void {
     this.activeScreenshotIndex.set(null);
+    this.activeSpotlight.set(null);
   }
 
   showPreviousScreenshot(event?: Event): void {
@@ -91,6 +100,13 @@ export class ProjectShowcaseComponent {
   }
 
   onKeydown(event: KeyboardEvent): void {
+    if (this.activeSpotlight() !== null) {
+      if (event.key === 'Escape') {
+        this.closeLightbox();
+      }
+      return;
+    }
+
     if (this.activeScreenshotIndex() === null) {
       return;
     }

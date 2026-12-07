@@ -45,7 +45,7 @@ export class HeroComponent implements OnDestroy {
     {
       value: 'Live App',
       label: 'CineScope (Web & Play Beta)',
-      detail: 'Gemini semantic search, share-to-inbox & swipe triage',
+      detail: 'Gemini semantic search, share-to-inbox & swipe sorting',
     },
   ];
 

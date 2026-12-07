@@ -417,12 +417,12 @@
     </section>
   }
 
-  <!-- AI Inbox & Gesture Triage Spotlight -->
+  <!-- Feature Spotlight -->
   @if (showcase().spotlights?.length) {
     <section class="flex flex-col gap-6">
       <div class="text-center max-w-2xl mx-auto">
         <h2 class="section-heading m-0 text-2xl sm:text-3xl">
-          {{ showcase().spotlightHeading || 'Share-to-Inbox & Swipe Triage' }}
+          {{ showcase().spotlightHeading || 'Feature Spotlight' }}
         </h2>
         @if (showcase().spotlightIntro) {
           <p class="mt-2 mb-0 text-sm sm:text-[0.95rem] leading-relaxed text-ink-secondary">
@@ -434,19 +434,30 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         @for (item of showcase().spotlights; track item.src) {
           <div class="surface-card rounded-2xl overflow-hidden">
-            <div class="aspect-video overflow-hidden bg-black">
+            <button
+              type="button"
+              class="group relative block w-full aspect-video overflow-hidden bg-black border-0 p-0 cursor-pointer text-left"
+              (click)="openSpotlightLightbox(item)"
+              [attr.aria-label]="'Inspect full resolution visual: ' + item.title"
+            >
               <img
                 [src]="item.src"
                 [alt]="item.title"
                 loading="lazy"
-                class="w-full h-full object-cover block"
+                class="w-full h-full object-cover block transition-transform duration-300 group-hover:scale-[1.02]"
               />
-            </div>
+              <span
+                class="phone-frame__zoom group-hover:opacity-100"
+                aria-hidden="true"
+              >
+                <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+              </span>
+            </button>
             <div class="p-6">
-              <span class="text-[0.72rem] font-mono-meta font-semibold tracking-wider uppercase text-ink-muted">
+              <span class="shot-badge inline-block">
                 {{ item.eyebrow }}
               </span>
-              <h3 class="mt-1.5 mb-2 text-lg font-bold text-ink">{{ item.title }}</h3>
+              <h3 class="mt-2.5 mb-2 text-lg font-bold text-ink">{{ item.title }}</h3>
               <p class="m-0 text-sm leading-relaxed text-ink-secondary">{{ item.description }}</p>
             </div>
           </div>
@@ -595,6 +606,45 @@
     </section>
   }
 </article>
+
+<!-- Fullscreen Spotlight Lightbox -->
+@if (activeSpotlight(); as spot) {
+  <div
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="spot.title + ' full resolution visual'"
+    (click)="closeLightbox()"
+  >
+    <div
+      class="relative w-full max-w-5xl"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        type="button"
+        class="lightbox__close"
+        (click)="closeLightbox()"
+        aria-label="Close visual preview"
+      >
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+
+      <div class="flex items-center justify-center pt-11">
+        <figure class="m-0 flex flex-col items-center gap-3.5">
+          <img
+            [src]="spot.src"
+            [alt]="spot.title"
+            class="lightbox__img lightbox__img--desktop"
+          />
+          <figcaption class="text-center max-w-xl text-white">
+            <div class="text-base font-bold">{{ spot.title }}</div>
+            <p class="mt-1.5 mb-0 text-sm leading-relaxed text-slate-300">{{ spot.description }}</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+}
 
 <!-- Fullscreen Screenshot Lightbox -->
 @if (activeScreenshot(); as current) {

@@ -190,7 +190,7 @@ export const PROJECTS: ProjectDetails[] = [
     {
         id: 'cine-scope',
         title: 'CineScope',
-        description: 'Movie and TV discovery app for Android and Web with Gemini semantic search, share-to-inbox capture, swipe triage, and local RxDB watchlist storage.',
+        description: 'Movie and TV discovery app for Android and Web with Gemini semantic search, share-to-inbox import, swipe sorting, and local RxDB watchlist storage.',
         thumbnail: 'projects/cinescope/cinescope_thumb.png',
         statusBadge: 'Live Web App • Play Beta',
         externalLinks: [
@@ -310,9 +310,9 @@ export const PROJECTS: ProjectDetails[] = [
                     caption: 'Personal log of completed films and shows used locally to drive on-device taste recommendations.',
                 },
             ],
-            spotlightHeading: 'Share-to-Inbox Capture & Swipe Triage',
+            spotlightHeading: 'Share-to-Inbox & Swipe Sorting',
             spotlightIntro:
-                'Movie recommendations usually get lost in WhatsApp threads, social posts, or screenshots. On Android, CineScope plugs into the OS Share Sheet so you can queue and triage recommendations in a few seconds.',
+                'Movie recommendations usually get lost in WhatsApp threads, social posts, or screenshots. On Android, CineScope plugs into the OS Share Sheet so you can save and sort recommendations in a few seconds.',
             spotlights: [
                 {
                     src: 'projects/cinescope/visuals/multimodal-extraction.png',
@@ -323,8 +323,8 @@ export const PROJECTS: ProjectDetails[] = [
                 },
                 {
                     src: 'projects/cinescope/visuals/swipe-triage.png',
-                    eyebrow: 'Gesture Stack',
-                    title: 'Swipe-to-Triage Deck',
+                    eyebrow: 'Card Stack',
+                    title: 'Swipe to Sort Extracted Titles',
                     description:
                         'Review queued titles with swipe gestures and haptic feedback: swipe right for Watchlist, up for Watched, or left to Discard, with instant undo.',
                 },
@@ -347,7 +347,7 @@ export const PROJECTS: ProjectDetails[] = [
                 {
                     title: 'Local "For You" Ranking',
                     description:
-                        'Computes genre, language, decade, and creator affinities locally from your watched history and triage decisions without uploading a user profile.',
+                        'Computes genre, language, decade, and creator affinities locally from your watched history and inbox decisions without uploading a user profile.',
                     icon: 'fa-solid fa-sliders',
                     tags: ['Local Ranking', 'Personalization', 'Privacy'],
                 },
@@ -380,7 +380,7 @@ export const PROJECTS: ProjectDetails[] = [
                     layer: '01 · Client & Android',
                     title: 'Angular + Ionic App & Capacitor Plugins',
                     description:
-                        'Standalone Angular frontend with reactive state, gesture triage, haptics, Android Share Intent ingestion, and Google Play Core in-app update bindings.',
+                        'Standalone Angular frontend with reactive state, swipe gestures, haptics, Android Share Intent ingestion, and Google Play Core in-app update bindings.',
                     technologies: ['Angular', 'Ionic', 'Capacitor', 'Android Java/Kotlin'],
                 },
                 {

@@ -625,7 +625,7 @@ export const PROJECTS: ProjectDetails[] = [
     {
         id: 'kosh',
         title: 'Kosh (कोश)',
-        description: 'Offline-first Android AI knowledge vault running local LLMs on-device via Google LiteRT (NPU/GPU/CPU), backed by AES-256-GCM sealed vaults, BIP39 recovery, and local SQLite FTS4 document RAG.',
+        description: 'Offline-first Android AI knowledge vault running local multimodal LLMs on-device via Google LiteRT-LM (Qualcomm NPU/GPU/CPU), backed by AES-256-GCM sealed vaults, BIP39 recovery, and local SQLite FTS4 document RAG.',
         thumbnail: 'projects/kosh/kosh_thumb.webp',
         statusBadge: 'Open Source • Android',
         githubLink: 'https://github.com/r-a-j/kosh',
@@ -650,16 +650,16 @@ export const PROJECTS: ProjectDetails[] = [
                 style: 'secondary',
             },
         ],
-        techStack: ['Android', 'Kotlin', 'Jetpack Compose', 'Google LiteRT', 'Qualcomm QNN NPU', 'SQLite FTS4', 'AES-256-GCM', 'BIP39'],
+        techStack: ['Android', 'Kotlin', 'Jetpack Compose', 'LiteRT-LM 0.20', 'Qualcomm QNN NPU', 'SQLite FTS4', 'AES-256-GCM', 'BIP39'],
         rating: 5,
         category: 'Android',
         year: 2026,
         language: 'Kotlin',
         showcase: {
-            tagline: 'Offline-First On-Device AI Vault & Local Second Brain for Android',
-            versionBadge: 'v2.0.0',
+            tagline: 'Offline-First On-Device AI Vault & Multimodal Local Assistant for Android',
+            versionBadge: 'v2.1.0',
             accentColor: 'indigo',
-            distributionBadge: 'Kotlin & LiteRT',
+            distributionBadge: 'Kotlin & LiteRT-LM',
             distributionIcon: 'fa-brands fa-android',
             brandIcon: 'projects/kosh/app-icon.svg',
             wordmark: 'projects/kosh/wordmark.svg',
@@ -667,12 +667,12 @@ export const PROJECTS: ProjectDetails[] = [
             heroBanner: 'projects/kosh/visuals/vault-hero.webp',
             heroPreviewScreenshot: 'projects/kosh/screenshots/01-obsidian-vault.webp',
             overview:
-                'Kosh (meaning Vault or Treasury in Sanskrit and Hindi) is a private, offline-first Android AI assistant built in native Kotlin and Jetpack Compose. It runs quantized LLMs directly on mobile NPU, GPU, and CPU silicon via Google LiteRT, pairing local PDF and Markdown retrieval with AES-256-GCM encrypted sealed vaults, biometric lock, and zero-telemetry backups.',
+                'Kosh (meaning Vault or Treasury in Sanskrit and Hindi) is a private, offline-first Android AI assistant built in native Kotlin and Jetpack Compose. Powered by LiteRT-LM 0.20, it runs quantized multimodal LLMs directly on Qualcomm Hexagon NPU, mobile GPU, and CPU silicon with automatic backend fallback, resumable Hugging Face core downloads, offline image understanding, native ThinkingConfig modes, local SQLite FTS4 document RAG, and AES-256-GCM sealed vaults.',
             metrics: [
                 {
-                    value: 'LiteRT NPU/GPU',
-                    label: 'On-Device LLM Inference',
-                    detail: 'Runs quantized .litertlm models (Gemma-4-E2B, Qwen2.5, phi-4-mini) locally with a live HUD tracking decode speed (34.5 t/s GPU), load, and RAM.',
+                    value: 'LiteRT-LM 0.20',
+                    label: 'On-Device NPU/GPU & Vision',
+                    detail: 'Runs quantized .litertlm cores (Gemma 4 E4B/E2B NPU, Qwen 3/2.5) with native ThinkingConfig, offline image input, and real telemetry (decode t/s, process CPU load, PSS RAM).',
                     icon: 'fa-solid fa-microchip',
                 },
                 {
@@ -768,87 +768,87 @@ export const PROJECTS: ProjectDetails[] = [
             ],
             highlightsHeading: 'What Kosh Does',
             highlightsIntro:
-                'On-device LiteRT inference, AES-256-GCM sealed vaults, offline SQLite FTS4 RAG, and a multi-theme Jetpack Compose interface.',
+                'On-device LiteRT-LM inference with vision, resumable Hugging Face core management, AES-256-GCM sealed vaults, offline SQLite FTS4 RAG, and a multi-theme Jetpack Compose UI.',
             highlights: [
                 {
-                    title: 'Multi-Model LiteRT Hub & Tag Routing',
+                    title: '1-Tap AI Cores Hub & Resumable HF Downloader',
                     description:
-                        'Import and verify multiple local LLM weights (.litertlm/.bin), switch between NPU, GPU, and CPU backends, and route chats with Fast, Balanced, and Deep Think modes.',
+                        'Detects device SoC, RAM, and storage to recommend matching cores (such as Gemma 4 E4B/E2B for SM8750 NPU), downloads via HTTP Range pause/resume, auto-falls back across NPU -> GPU -> CPU, and supports 1-tap top-bar core switching.',
                     icon: 'fa-solid fa-brain',
-                    tags: ['Google LiteRT', 'Qualcomm QNN', 'Model Hub'],
+                    tags: ['LiteRT-LM 0.20', 'Qualcomm QNN', 'HTTP Range'],
+                },
+                {
+                    title: 'Offline Vision & Native ThinkingConfig Modes',
+                    description:
+                        'Attach photos offline via PickVisualMedia (Content.ImageFile) alongside PDF/Markdown files, with Fast, Balanced, and Deep Think modes wired to native ThinkingConfig token budgets and per-mode SamplerConfig.',
+                    icon: 'fa-solid fa-eye',
+                    tags: ['Multimodal Vision', 'ThinkingConfig', 'SamplerConfig'],
                 },
                 {
                     title: 'Sealed Vaults, Biometrics & BIP39',
                     description:
-                        'Encrypt individual chat sessions and attached documents at rest with AES-256-GCM, unlock via Android Biometrics, and recover keys offline using a 12-word BIP39 mnemonic.',
+                        'Encrypt individual chat sessions and attached documents at rest with AES-256-GCM, enforce biometric verification before locking, and recover keys offline using a 12-word BIP39 mnemonic.',
                     icon: 'fa-solid fa-lock',
                     tags: ['AES-256-GCM', 'PBKDF2', 'BIP39', 'Keystore'],
                 },
                 {
-                    title: 'Offline PDF & Note RAG With Citations',
+                    title: 'Power Chat UX, KaTeX & Hands-Free Voice',
                     description:
-                        'Parse local PDF, Markdown, and TXT files via PDFBox-Android into SQLite FTS4 virtual tables with stop-word fallback and clickable inline source badges.',
-                    icon: 'fa-solid fa-book-bookmark',
-                    tags: ['SQLite FTS4', 'PDFBox', 'Inline Citations'],
-                },
-                {
-                    title: 'Rich Compose Renderer & Bundled KaTeX',
-                    description:
-                        'Streams structured responses with collapsible Thinking blocks, formatted Code cards, persistent SQLite checklists, offline KaTeX math typesetting, and chunked Android TTS.',
+                        'Unified floating composer with Regenerate, Retry in Deep Think, long-press Edit & Resend, offline KaTeX math rendering, real OS/engine telemetry HUD, and optional Hands-Free TTS voice replies.',
                     icon: 'fa-solid fa-square-root-variable',
-                    tags: ['Jetpack Compose', 'Offline KaTeX', 'Android TTS'],
+                    tags: ['Jetpack Compose', 'Offline KaTeX', 'Hands-Free TTS'],
                 },
                 {
-                    title: 'Hybrid Web Search & Local Agent Skills',
+                    title: 'Offline Device Skills & Optional Web Search',
                     description:
-                        'Optional direct web search (OkHttp/Jsoup DOM extraction + OpenGraph previews) alongside a multi-turn ReAct AgentLoopExecutor with native Android and sandboxed JS skills.',
-                    icon: 'fa-solid fa-globe',
-                    tags: ['ReAct Loop', 'Jsoup / Coil', 'JS Sandbox'],
+                        'Multi-turn AgentLoopExecutor with native Calendar, Flashlight, Volume, Timer/Alarm, Device Status, and coarse Location skills, plus optional OkHttp/Jsoup live web search.',
+                    icon: 'fa-solid fa-wand-magic-sparkles',
+                    tags: ['ReAct Loop', 'Device Skills', 'Jsoup / OkHttp'],
                 },
                 {
-                    title: 'Three Themes, Incognito & .kosh Backups',
+                    title: 'Three Themes, Incognito & Streaming .kosh Backups',
                     description:
-                        'Switch between Obsidian, Aero Glass, and Sand themes, run RAM-only temporary sessions, control FLAG_SECURE screenshots, and export password-encrypted .kosh archives.',
+                        'Switch between Obsidian, Aero Glass, and Sand themes, run RAM-only temporary sessions, control FLAG_SECURE screenshots, and export 64 KB chunked AES-GCM .kosh backups.',
                     icon: 'fa-solid fa-palette',
                     tags: ['Obsidian / Aero / Sand', 'FLAG_SECURE', '.kosh Backup'],
                 },
             ],
             architectureIntro:
-                'Structured across 72 Kotlin files separating Domain use cases, isolated native JNI delegates, SQLite v8 storage, and declarative Jetpack Compose UI.',
+                'Modular Kotlin architecture separating Domain use cases, serialized LiteRT-LM JNI delegates, SQLite v8 FTS4 storage, and declarative Jetpack Compose UI.',
             architecture: [
                 {
                     layer: '01 · UI & Rendering',
-                    title: 'Jetpack Compose MVI & Multi-Theme System',
+                    title: 'Unified Composer, Quick Core Switcher & KaTeX',
                     description:
-                        'Reactive StateFlow architecture driving custom Markdown, Thinking, Code, Checklist, and bundled offline KaTeX renderers with stabilized LazyColumn streaming and three native palettes.',
+                        'Reactive StateFlow UI featuring a floating 2-row composer, 1-tap Top Bar core switcher, Regenerate/Edit flows, collapsible Thinking cards, bundled offline KaTeX math, and three native themes.',
                     technologies: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Offline KaTeX'],
                 },
                 {
                     layer: '02 · Neural Core',
-                    title: 'LiteRT & Qualcomm QNN Hexagon Delegate',
+                    title: 'LiteRT-LM 0.20, Vision & Qualcomm NPU Dispatch',
                     description:
-                        'Agnostic AIProvider wrapping LiteRTModelProvider with JNI lifecycle synchronization, legacy jniLibs extraction for QNN NPU drivers, sliding-window context budgeting, and live telemetry HUD.',
-                    technologies: ['Google LiteRT', 'Qualcomm QNN', 'JNI Guards', 'Coroutines Flow'],
+                        'Single-thread Mutex-serialized LiteRTModelProvider using litertlm-android 0.20.1 and litert-npu-runtime-qualcomm 2.4.1 with ThinkingConfig, visionBackend fallback, NPU -> GPU -> CPU auto-fallback, and real BenchmarkInfo + OS telemetry.',
+                    technologies: ['LiteRT-LM 0.20.1', 'Qualcomm QNN', 'ThinkingConfig', 'Coroutines Flow'],
                 },
                 {
                     layer: '03 · Storage & RAG',
-                    title: 'SQLite v8 Vault, FTS4 Index & PDF Pipeline',
+                    title: 'SQLite v8 Vault, FTS4 Index & Streaming Backups',
                     description:
-                        'Relational SQLite schema with foreign-key cascades, corruption self-healing backup handler, FTS4 triggers over PDFBox text chunks, relational color tags, and persistent message feedback.',
-                    technologies: ['SQLite v8', 'FTS4 Triggers', 'PDFBox-Android', 'Corruption Handler'],
+                        'Relational SQLite schema with foreign-key cascades, corruption self-healing handler, FTS4 triggers over PDFBox text chunks, message-level edit/regenerate cleanup, and 64 KB streaming .kosh backups.',
+                    technologies: ['SQLite v8', 'FTS4 Triggers', 'PDFBox-Android', 'HTTP Range'],
                 },
                 {
                     layer: '04 · Security & Agents',
-                    title: 'AES-256-GCM Cryptography & Skill Sandbox',
+                    title: 'AES-256-GCM Vaults & Native Device Skills',
                     description:
-                        'Per-session ciphertexts backed by Android Keystore, DestroyableSecretKey memory zeroing, atomic AEAD backup verification, BIP39 recovery, and bounded 5-turn ReAct tool execution.',
+                        'Per-session ciphertexts backed by Android Keystore, DestroyableSecretKey memory zeroing, atomic AEAD backup verification, BIP39 recovery, and bounded 5-turn ReAct tool execution (Calendar, Timer/Alarm, Device Status, Location).',
                     technologies: ['AES-256-GCM', 'BIP39', 'BiometricPrompt', 'AgentLoopExecutor'],
                 },
             ],
             availabilityHeading: 'Open Source & Privacy',
             availabilityIcon: 'fa-solid fa-shield-halved',
             availabilityNote:
-                'No telemetry, no analytics, and no mandatory cloud servers. Kosh v2.0 is open-source on GitHub with architectural documentation, NPU optimization guides, and a transparent zero-collection privacy policy.',
+                'No telemetry, no analytics, and no mandatory cloud servers. Kosh v2.1 is open-source on GitHub with architectural documentation, NPU optimization guides, and a transparent zero-collection privacy policy.',
         },
     },
     {

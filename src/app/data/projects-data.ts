@@ -190,7 +190,7 @@ export const PROJECTS: ProjectDetails[] = [
     {
         id: 'cine-scope',
         title: 'CineScope',
-        description: 'Movie and TV discovery app for Android and Web with Gemini semantic search, share-to-inbox import, swipe sorting, and local RxDB watchlist storage.',
+        description: 'Local-first OTT & cinema discovery app (v2.3.4) for Android and Web with a 9-model Gemini AI gateway, multi-image VLM Inbox extraction, Google Search grounding, and an on-device 3-stage For You recommender.',
         thumbnail: 'projects/cinescope/cinescope_thumb.png',
         statusBadge: 'Live Web App • Play Beta',
         externalLinks: [
@@ -213,14 +213,14 @@ export const PROJECTS: ProjectDetails[] = [
                 style: 'secondary',
             },
         ],
-        techStack: ['Android', 'Angular', 'Ionic', 'Capacitor', 'Google Gemini', 'RxDB', 'TypeScript'],
+        techStack: ['Google Gemini', 'TypeScript', 'Angular 21', 'Ionic', 'Capacitor', 'RxDB', 'Vercel Serverless', 'Upstash KV', 'Android'],
         rating: 5,
         category: 'Android',
         year: 2026,
         language: 'TypeScript',
         showcase: {
-            tagline: 'Movie & TV Discovery, AI Search, and Local Watchlist App for Android & Web',
-            versionBadge: 'v2.1.5',
+            tagline: 'Local-First OTT Discovery, 9-Model Gemini AI Gateway, and On-Device For You Recommender',
+            versionBadge: 'v2.3.4',
             accentColor: 'crimson',
             distributionBadge: 'Android & Web · Private Source',
             distributionIcon: 'fa-solid fa-shield-halved',
@@ -231,38 +231,38 @@ export const PROJECTS: ProjectDetails[] = [
             liveDemoUrl: 'https://cinescope-rho.vercel.app/tabs/discover',
             liveDemoTitle: 'Try CineScope Live',
             liveDemoDescription:
-                'Launch the live Ionic/Angular web build directly inside a mobile viewport frame, or open it in a full tab. Catalog search, streaming lookups, and Gemini queries hit the live API while your watchlist persists locally in IndexedDB.',
+                'Launch the live Angular 21 + Ionic 8 web build directly inside a mobile viewport frame, or open it in a full tab. Catalog search, streaming lookups, and Gemini queries hit the live serverless gateway while your library and Taste DNA stay locally in RxDB/IndexedDB.',
             liveDemoPrompts: [
-                'Try natural-language search like "movie list that has anirudh music"',
-                'Open any movie or TV series to inspect cast, crew, and regional OTT providers',
-                'Add titles to your Watchlist or Watched tab, stored locally with zero login',
+                'Try natural-language or composer queries like "movie list that has anirudh music" or quote/trivia lookups',
+                'Open the AI Inbox Import modal to paste notes or drop up to 5 poster screenshots for VLM extraction',
+                'Add titles, log OLED reactions, and watch the on-device For You ranker adapt with zero login',
             ],
             overview:
-                'CineScope is an Android and Web app for discovering, saving, and organizing movies and TV series. Built with Angular, Ionic, Capacitor, and a dedicated stateless API for TMDB/Gemini queries, it lets you search naturally, forward recommendations from chats or screenshots into a swipeable inbox, and keep your entire personal watchlist strictly on-device in RxDB.',
+                'CineScope is a closed-source Android and Web discovery platform owned end-to-end across ~22 months (482 commits, 112 PRs, 20 releases to v2.3.4, ~75K prod LOC). Built with Angular 21, Ionic 8, Capacitor 8, RxDB 16, and a hardened 10-endpoint Vercel serverless gateway, it pairs a 9-model Gemini LLM/VLM cascade and in-app AI Inbox extraction with an on-device 3-stage For You recommender covering 19 Indian/South Asian languages and regional OTT catalogs.',
             metrics: [
                 {
-                    value: 'Local RxDB',
-                    label: 'On-Device Watchlist Storage',
-                    detail: 'Your watchlist, watch history, and JSON backups stay in local IndexedDB with no account wall or cloud profile.',
-                    icon: 'fa-solid fa-database',
+                    value: '482 Commits',
+                    label: 'v2.3.4 · 20 Releases',
+                    detail: '~22 months of production ownership across Web & Play Closed Beta (versionCode 19), backed by 472 unit/integration tests and GitHub Actions CI/CD + OSV-Scanner.',
+                    icon: 'fa-solid fa-code-branch',
                 },
                 {
-                    value: 'Gemini AI',
-                    label: 'Text & Screenshot Extraction',
-                    detail: 'Search by mood, composer, or plot description, and extract candidate titles from shared messages or screenshots.',
+                    value: '9-Model AI',
+                    label: 'Resilient Gemini Gateway',
+                    detail: '10-endpoint Vercel BFF (@google/genai) with health-aware text/vision cascades, Upstash KV RPD/RPM quota tracking, Google Search grounding, and Zero-LLM fallbacks.',
                     icon: 'fa-solid fa-wand-magic-sparkles',
                 },
                 {
-                    value: 'No Tracking',
-                    label: 'Zero Accounts or Ads',
-                    detail: 'No login, no ad SDKs, and no behavioral analytics. The API mediates search and AI calls without storing user libraries.',
-                    icon: 'fa-solid fa-user-shield',
+                    value: '3-Stage RecSys',
+                    label: 'On-Device For You Engine',
+                    detail: 'Local RxDB Taste DNA (Bayesian quality damping, recency/burst decay, reactions, TV completion, genre-pair graphs) with anti-saturation caps and unreleased guards.',
+                    icon: 'fa-solid fa-sliders',
                 },
                 {
-                    value: 'Web + Android',
-                    label: 'Live Web & Play Closed Beta',
-                    detail: 'Deployed live on the web and packaged for Android with custom Capacitor Share Intent and Play In-App Update plugins.',
-                    icon: 'fa-brands fa-android',
+                    value: '19 Indian Langs',
+                    label: 'Regional & OTT Native',
+                    detail: 'Origin-coherence catalog filtering, JioHotstar/Prime/Netflix/SonyLIV/ZEE5 availability, 4-tier Airing This Week radar, and franchise/shared-universe tracking.',
+                    icon: 'fa-solid fa-tv',
                 },
             ],
             screenshotsHeading: 'Inside CineScope',
@@ -301,108 +301,111 @@ export const PROJECTS: ProjectDetails[] = [
                     src: 'projects/cinescope/screenshots/08-watchlist-grid.jpg',
                     badge: 'Local Library',
                     title: '4-Column Watchlist Archive',
-                    caption: 'Fast local poster grid handling 300+ saved titles stored in RxDB with instant search, filtering, and sorting.',
+                    caption: 'Fast local poster grid backed by RxDB and 300-bitmap RAM pinning, with multi-facet filtering and sorting.',
                 },
                 {
                     src: 'projects/cinescope/screenshots/09-watched-history.jpg',
                     badge: 'History',
                     title: 'Watched Log',
-                    caption: 'Personal log of completed films and shows used locally to drive on-device taste recommendations.',
+                    caption: 'Personal log of completed films, TV progress, and OLED reactions driving on-device Taste DNA recommendations.',
                 },
             ],
-            spotlightHeading: 'Share-to-Inbox & Swipe Sorting',
+            spotlightHeading: 'In-App AI Inbox & Swipe Triage',
             spotlightIntro:
-                'Movie recommendations usually get lost in WhatsApp threads, social posts, or screenshots. On Android, CineScope plugs into the OS Share Sheet so you can save and sort recommendations in a few seconds.',
+                'Recommendations buried in WhatsApp notes, social reels, or poster collages are captured directly inside the AI Inbox Import modal, grounded against TMDB, and triaged into your local RxDB library in seconds.',
             spotlights: [
                 {
                     src: 'projects/cinescope/visuals/multimodal-extraction.png',
-                    eyebrow: 'Android Share Intent + Vision',
-                    title: 'Extract Titles from Chats & Screenshots',
+                    eyebrow: 'In-App VLM Import + Graph Recovery',
+                    title: 'Multi-Image VLM Extraction & Person-Credit Recovery',
                     description:
-                        'Share text or poster screenshots into CineScope from any Android app. Gemini parses candidate titles, checks for duplicates against your local RxDB library, and attaches full metadata before queuing them in your Inbox.',
+                        'Upload up to 5 poster/reel screenshots or paste up to 10,000 chars of notes in the Inbox modal. Client-side Canvas downscaling feeds @google/genai high-res structured JSON extraction (5 entity types plus non-Latin originalTitle), grounded to TMDB with Dice-bigram recovery through cast/director combined credits when OCR or Indian transliteration misses direct title search.',
                 },
                 {
                     src: 'projects/cinescope/visuals/swipe-triage.png',
-                    eyebrow: 'Card Stack',
-                    title: 'Swipe to Sort Extracted Titles',
+                    eyebrow: 'Card Stack & Reactions',
+                    title: 'Swipe-to-Sort Inbox Deck',
                     description:
-                        'Review queued titles with swipe gestures and haptic feedback: swipe right for Watchlist, up for Watched, or left to Discard, with instant undo.',
+                        'Review queued entities with pointer swipe gestures: right for Watchlist, up for Watched, or left to Discard with instant undo, duplicate detection against local RxDB, and OLED reactions (superliked, liked, disliked) feeding local Taste DNA.',
                 },
             ],
+            highlightsHeading: 'Engineering Highlights',
+            highlightsIntro:
+                'Dual-path grounded search, 3-stage local personalization, multi-image VLM extraction, regional OTT coverage, and hardened serverless + native Android infrastructure.',
             highlights: [
                 {
-                    title: 'Semantic & Composer-Based Search',
+                    title: 'Dual-Path Smart Search & Grounding',
                     description:
-                        'Search beyond exact titles using directors, music composers, themes, or vague plot recollections, grounded against real TMDB entries.',
+                        'Routes quotes, dialogues, and trivia to live Google Search grounding (@google/genai), while translating composer, director, cast, and mood queries into grounded TMDB filmography (/person/{id}/combined_credits) and Discover plans.',
                     icon: 'fa-solid fa-magnifying-glass',
-                    tags: ['Google Gemini', 'Semantic Search', 'TMDB Grounding'],
+                    tags: ['Google Search Grounding', 'Gemini Planner', 'TMDB Credits'],
                 },
                 {
-                    title: 'Android Share Sheet & AI Inbox',
+                    title: '3-Stage Hybrid "For You" Ranker',
                     description:
-                        'Custom Android intent handling receives shared text and images from messaging or social apps and turns them into structured review cards.',
-                    icon: 'fa-solid fa-inbox',
-                    tags: ['Android Intents', 'Vision AI', 'Capacitor'],
-                },
-                {
-                    title: 'Local "For You" Ranking',
-                    description:
-                        'Computes genre, language, decade, and creator affinities locally from your watched history and inbox decisions without uploading a user profile.',
+                        'Combines local Taste DNA (exponential recency decay, bulk-import burst dampening, TV completion/stall detection, negative genre penalties) with Gemini curated lanes, multi-seed TMDB consensus, and sub-genre leakage guards.',
                     icon: 'fa-solid fa-sliders',
-                    tags: ['Local Ranking', 'Personalization', 'Privacy'],
+                    tags: ['Bayesian Damping', 'Taste DNA', 'Zero-LLM Fallback'],
                 },
                 {
-                    title: 'Franchise & Collection Tracking',
+                    title: 'Multi-Image VLM Inbox & Graph Recovery',
                     description:
-                        'Groups sequels, trilogies, and multi-part series so you can check release order and see which installments you still need to watch.',
-                    icon: 'fa-solid fa-layer-group',
-                    tags: ['Collections', 'Progress Tracking', 'Metadata'],
+                        'Batches up to 5 screenshots with automatic sequential fallback, native-script extraction, cast/director credit graph fallback for hard Indian/regional titles, and a 16-title multilingual Precision/Recall eval harness.',
+                    icon: 'fa-solid fa-wand-magic-sparkles',
+                    tags: ['7-Model Vision Cascade', 'Dice Bigram Recovery', 'Eval Harness'],
                 },
                 {
-                    title: 'Regional Streaming & Episode Guides',
+                    title: 'Indian Cinema, OTT & TV Air Radar',
                     description:
-                        'Displays country-specific OTT availability alongside full cast, key creative crew credits, trailers, and season-by-season episode breakdowns.',
+                        'Covers 19 Indian/South Asian languages with calibrated vote floors, regional OTT availability (JioHotstar, Netflix, Prime, SonyLIV, ZEE5), episode-level tracking, spoiler-safe modals, unreleased guards, and Gemini TV Release Intel.',
                     icon: 'fa-solid fa-tv',
-                    tags: ['OTT Providers', 'Episode Guides', 'Regional Cinema'],
+                    tags: ['19 Indian Languages', 'OTT Providers', 'Air Radar'],
                 },
                 {
-                    title: 'Native Android Release Engineering',
+                    title: 'Franchise & Shared Universe Intelligence',
                     description:
-                        'Includes Google Play In-App Updates, post-update "What\'s New" release notes, authenticated API request guards, and portable JSON library backup/restore.',
-                    icon: 'fa-solid fa-mobile-screen-button',
-                    tags: ['Play Core SDK', 'In-App Updates', 'Signed AAB'],
+                        'Links standalone films, sequels, and TV spin-offs (including Indian cinematic universes) via Levenshtein, Word Jaccard, and transliteration matching with live TMDB canon and sibling-collection verification.',
+                    icon: 'fa-solid fa-layer-group',
+                    tags: ['Shared Universes', 'Canon Sync', 'Transliteration'],
+                },
+                {
+                    title: 'Hardened AI Gateway & Native Android',
+                    description:
+                        'Constant-time SHA-256 client auth, TOTP/HMAC admin telemetry, 3-pass TMDB path-traversal guard, SSRF-protected RSS proxy, outbound adult privacy firewall, and 3 custom Android Java plugins (Play Core In-App Updates, MediaStore Backup/Gallery).',
+                    icon: 'fa-solid fa-shield-halved',
+                    tags: ['TOTP Admin', 'SSRF Guard', 'Play Core 2.1'],
                 },
             ],
             architectureIntro:
-                'Designed with a strict split between local personal state and stateless cloud APIs: your watchlists stay on-device while live search, streaming lookups, and Gemini inference run through a hardened serverless gateway.',
+                'Strict separation between on-device personal state and a resilient serverless AI/metadata gateway: libraries, reactions, and Taste DNA remain in local RxDB while search, VLM extraction, and quota governance run statelessly on Vercel.',
             architecture: [
                 {
-                    layer: '01 · Client & Android',
-                    title: 'Angular + Ionic App & Capacitor Plugins',
+                    layer: '01 · Client & Native Android',
+                    title: 'Angular 21 + Ionic 8 + Custom Capacitor Plugins',
                     description:
-                        'Standalone Angular frontend with reactive state, swipe gestures, haptics, Android Share Intent ingestion, and Google Play Core in-app update bindings.',
-                    technologies: ['Angular', 'Ionic', 'Capacitor', 'Android Java/Kotlin'],
+                        'Angular 21, Ionic 8, Capacitor 8, and NgRx Signals paired with 3 custom Android Java plugins (AppUpdatePlugin Play Core 2.1, NativeBackupPlugin, NativeGalleryPlugin), layered hardware back stack, and 300-bitmap poster RAM pinning.',
+                    technologies: ['Angular 21', 'Ionic 8', 'Capacitor 8', 'NgRx Signals', 'Android Java'],
                 },
                 {
-                    layer: '02 · Local Storage',
-                    title: 'On-Device RxDB Library Store',
+                    layer: '02 · Local-First Storage & RecSys',
+                    title: 'Versioned RxDB Store & 3-Stage For You Engine',
                     description:
-                        'RxDB collections persisted in IndexedDB provide fast filtering and sorting over saved watchlists and watched history, plus portable JSON import/export.',
-                    technologies: ['RxDB', 'IndexedDB', 'RxJS', 'JSON Backup'],
+                        'RxDB 16 + Dexie 4 across 4 versioned IndexedDB collections (content v1, tvProgress v2, settings v3, searchHistory v0) driving O(1) reactive signals, 3-stage For You scoring, and lossless v1 JSON backups.',
+                    technologies: ['RxDB 16', 'Dexie 4', 'IndexedDB', 'Taste DNA', 'JSON Backup v1'],
                 },
                 {
-                    layer: '03 · API Proxy',
-                    title: 'Stateless AI & Metadata API',
+                    layer: '03 · Resilient AI & Metadata Gateway',
+                    title: '10-Endpoint Vercel Serverless BFF & KV Quota Ledger',
                     description:
-                        'Stateless serverless proxy handling origin allowlisting, client authentication, rate limiting, TMDB/OTT lookups, and Gemini extraction without storing user data.',
-                    technologies: ['Serverless API', 'Google Gemini', 'TMDB', 'Rate Limiting'],
+                        '10 Vercel serverless endpoints (Node 22, Zod), health-aware 9-model Gemini cascade (4 text / 7 vision), Upstash KV RPD/RPM quota ledger with GCP Cloud Quotas sync, multi-layer LRU/edge caching, and TOTP admin plus SSRF/traversal guards.',
+                    technologies: ['Vercel Node 22', '@google/genai', 'Upstash KV', 'Zod', 'RFC 6238 TOTP'],
                 },
                 {
-                    layer: '04 · Build & Release',
-                    title: 'Signed Play Bundles & Public User Guide',
+                    layer: '04 · Quality, Security & Release CD',
+                    title: 'Strict Linting, 472 Tests & Signed Play Pipeline',
                     description:
-                        'CI checks with linting and typechecking, Play App Signing for Android `.aab` releases, live Vercel web hosting, and a standalone user documentation site.',
-                    technologies: ['Play App Signing', 'CI/CD', 'Vercel', 'Docusaurus'],
+                        'Strict ESLint 9 (no-explicit-any), 472 unit/integration tests (456 Karma/Jasmine + 16 Node BE) plus a 16-title VLM eval script, GitHub Actions CI, Vercel API CD, signed Android APK/AAB Play Store pipeline (versionCode 19), and weekly OSV-Scanner SARIF audits.',
+                    technologies: ['ESLint 9', '472 Tests', 'GitHub Actions', 'OSV-Scanner', 'Signed AAB'],
                 },
             ],
             relatedProject: {
@@ -410,13 +413,13 @@ export const PROJECTS: ProjectDetails[] = [
                 eyebrow: 'Related Project · Open Source',
                 title: 'CineScope Recommender Lab',
                 description:
-                    'Separate local Python tool for TMDB ingestion, hybrid ranking experiments, and 3D title clustering. Can import CineScope JSON backups locally.',
+                    'Separate open-source Python workbench for TMDB ingestion, hybrid ranking experiments, and 3D title clustering. Imports CineScope v1 JSON backups offline for reproducible RecSys prototyping.',
                 ctaLabel: 'Open Recommender Lab',
                 icon: 'fa-solid fa-flask',
             },
             availabilityHeading: 'Availability & Source',
             availabilityNote:
-                'CineScope is a closed-source product available live on the web and in Google Play Closed Testing. Source code and backend infrastructure remain private.',
+                'CineScope is a closed-source product available live on Web and in Google Play Closed Beta (v2.3.4). Architecture, ranking design, and evaluation details are documented here; for full inspectable Python RecSys and data engineering code, see the companion open-source CineScope Recommender Lab repository.',
         },
     },
     {
@@ -612,7 +615,7 @@ export const PROJECTS: ProjectDetails[] = [
                 eyebrow: 'Related Project · Live Web & Play Beta',
                 title: 'CineScope',
                 description:
-                    'Android and Web movie discovery app with Gemini search, share-to-inbox capture, and local RxDB watchlists. Its JSON backups can be imported here.',
+                    'Android and Web OTT discovery app (v2.3.4) with a 9-model Gemini AI gateway, multi-image VLM Inbox extraction, and local RxDB watchlists. Its v1 JSON backups can be imported here.',
                 ctaLabel: 'Open CineScope',
                 icon: 'fa-solid fa-film',
             },

@@ -319,7 +319,7 @@ export const PROJECTS: ProjectDetails[] = [
                     eyebrow: 'In-App VLM Import + Graph Recovery',
                     title: 'Multi-Image VLM Extraction & Person-Credit Recovery',
                     description:
-                        'Upload up to 5 poster/reel screenshots or paste up to 10,000 chars of notes in the Inbox modal. Client-side Canvas downscaling feeds @google/genai high-res structured JSON extraction (5 entity types plus non-Latin originalTitle), grounded to TMDB with Dice-bigram recovery through cast/director combined credits when OCR or Indian transliteration misses direct title search.',
+                        'Upload up to 5 poster/reel screenshots or paste up to 10,000 chars of notes in the Inbox modal. Client-side Canvas downscaling feeds @google/genai high-res structured JSON extraction (5 entity types plus non-Latin originalTitle), grounded to TMDB with Dice-bigram recovery through cast/director combined credits. Scored 16/16 (100% Precision, Recall, F1; 0 missed, 0 false positives) on a 3-image batched multi-poster grid eval fixture across 5 languages (hi, en, ta, te, ml), including native Malayalam script extraction with nested cast/director/studio hints, zero false standalone person records, and zero hallucinated release years.',
                 },
                 {
                     src: 'projects/cinescope/visuals/swipe-triage.png',
@@ -350,9 +350,9 @@ export const PROJECTS: ProjectDetails[] = [
                 {
                     title: 'Multi-Image VLM Inbox & Graph Recovery',
                     description:
-                        'Batches up to 5 screenshots with automatic sequential fallback, native-script extraction, cast/director credit graph fallback for hard Indian/regional titles, and a 16-title multilingual Precision/Recall eval harness.',
+                        'Batches up to 5 screenshots with automatic sequential fallback, native-script extraction, and cast/director credit graph recovery for hard Indian/regional titles. Live 3-image multi-poster eval fixture (16 ground-truth titles across hi, en, ta, te, ml) hit 16/16 (100% P/R/F1; 5,729 total tokens) while absorbing a live 503 UNAVAILABLE spike via automatic 7-model vision cascade failover.',
                     icon: 'fa-solid fa-wand-magic-sparkles',
-                    tags: ['7-Model Vision Cascade', 'Dice Bigram Recovery', 'Eval Harness'],
+                    tags: ['7-Model Vision Cascade', '16/16 Eval Fixture', 'Dice Bigram Recovery'],
                 },
                 {
                     title: 'Indian Cinema, OTT & TV Air Radar',
@@ -404,7 +404,7 @@ export const PROJECTS: ProjectDetails[] = [
                     layer: '04 · Quality, Security & Release CD',
                     title: 'Strict Linting, 472 Tests & Signed Play Pipeline',
                     description:
-                        'Strict ESLint 9 (no-explicit-any), 472 unit/integration tests (456 Karma/Jasmine + 16 Node BE) plus a 16-title VLM eval script, GitHub Actions CI, Vercel API CD, signed Android APK/AAB Play Store pipeline (versionCode 19), and weekly OSV-Scanner SARIF audits.',
+                        'Strict ESLint 9 (no-explicit-any), 472 unit/integration tests (456 Karma/Jasmine + 16 Node BE), and a 3-image/16-title multilingual VLM eval harness (verified 16/16 P/R/F1 across 5 languages with live 503 cascade failover), alongside GitHub Actions CI, Vercel API CD, signed Android APK/AAB Play Store releases (versionCode 19), and weekly OSV-Scanner SARIF audits.',
                     technologies: ['ESLint 9', '472 Tests', 'GitHub Actions', 'OSV-Scanner', 'Signed AAB'],
                 },
             ],
@@ -413,7 +413,7 @@ export const PROJECTS: ProjectDetails[] = [
                 eyebrow: 'Related Project · Open Source',
                 title: 'CineScope Recommender Lab',
                 description:
-                    'Separate open-source Python workbench for TMDB ingestion, hybrid ranking experiments, and 3D title clustering. Imports CineScope v1 JSON backups offline for reproducible RecSys prototyping.',
+                    'Separate open-source Python workbench indexing 1.52M TMDB titles in a 27.35 GB SQLite (WAL/FTS5) catalog for multi-view RecSys ranking, 3D clustering, and leakage-free offline evaluation. Imports CineScope v1 JSON backups offline.',
                 ctaLabel: 'Open Recommender Lab',
                 icon: 'fa-solid fa-flask',
             },
@@ -426,7 +426,7 @@ export const PROJECTS: ProjectDetails[] = [
         id: 'cinescope-recommender-lab',
         title: 'CineScope Recommender Lab',
         description:
-            'A local Python workbench for TMDB inventory ingestion, hybrid movie/TV recommendation experiments, clustering, and catalog integrity checks. Separate from CineScope\'s production app.',
+            'Local Python media data-engineering and RecSys workbench indexing a 27.35 GB SQLite (WAL/FTS5) catalog of 1.52M enriched TMDB titles, 26.47M graph edges, 16.56M credits, 6.46M TV episodes, and 568K IMDb ratings, with leakage-free offline retrieval evaluation. Separate from CineScope\'s production app.',
         thumbnail: 'projects/cinescope-recommender-lab/cinescope-recommender-lab_thumb.jpg',
         statusBadge: 'Open Source • Research Tool',
         githubLink:
@@ -441,13 +441,14 @@ export const PROJECTS: ProjectDetails[] = [
         ],
         techStack: [
             'Python',
+            'NumPy',
+            'SciPy',
             'scikit-learn',
-            'HDBSCAN',
             'UMAP',
-            'SQLite',
-            'TF-IDF/LSA',
+            'HDBSCAN',
+            'TF-IDF/SVD',
+            'SQLite (WAL/FTS5)',
             'WebGL2',
-            'TMDB API',
         ],
         rating: 5,
         category: 'Recommendation Systems',
@@ -455,7 +456,7 @@ export const PROJECTS: ProjectDetails[] = [
         language: 'Python',
         showcase: {
             tagline:
-                'A research workbench for tracing the path from catalog records to recommendations.',
+                'Local Python media data-engineering and RecSys workbench over a 27.35 GB, 1.52M-title SQLite catalog with leakage-free offline retrieval evaluation.',
             versionBadge: 'v0.3.0',
             accentColor: 'crimson',
             distributionBadge: 'Python Local Workbench',
@@ -470,7 +471,7 @@ export const PROJECTS: ProjectDetails[] = [
                     'projects/cinescope-recommender-lab/demo/cluster-map-demo-poster.jpg',
                 heading: 'Explore the 3D Cluster Map',
                 description:
-                    'A 46-second capture of the interactive title projection, clustering controls, and hover inspection. This video demonstrates clustering, not recommendation results.',
+                    'A 46-second capture of the interactive WebGL2 3D projection, clustering controls, and hover inspection. This video demonstrates clustering on an earlier 157K-title capture, not recommendation results.',
                 duration: '0:46',
                 resolution: '1040×790',
                 chapters: [
@@ -481,40 +482,40 @@ export const PROJECTS: ProjectDetails[] = [
             },
             screenshotLayout: 'desktop',
             overview:
-                'A local Python research system for studying recommendation signals against movie and TV metadata. It synchronizes seven TMDB ID inventories, enriches records into SQLite, imports optional CineScope library backups locally, and exposes recommendation and clustering experiments through a browser dashboard. This is a companion research tool, not the recommendation service used by the CineScope app.',
+                'A local Python media data-engineering and RecSys workbench indexing a 27.35 GB SQLite (WAL/FTS5) catalog of 1.52M enriched TMDB titles (1.28M movies, 238.7K TV series; 545.9K ds_eligible), 26.47M graph edges, 16.56M credits, 6.46M TV episodes, 5.12M people, 568K matched IMDb ratings, and 4.58M watch-provider rows across 139 regions and 179 languages. It is explicitly separate from CineScope\'s production app and imports CineScope v1 JSON backups offline for reproducible ranking, clustering, and evaluation experiments.',
             metrics: [
                 {
-                    value: '157K+',
-                    label: 'Titles in a Captured Cluster Run',
+                    value: '1.52M Titles',
+                    label: '27.3 GB SQLite WAL Catalog',
                     detail:
-                        'One recorded dataset snapshot shown in the gallery, not a throughput benchmark or a guaranteed processing limit.',
+                        '1.28M movies, 238.7K TV series, 26.47M graph edges, 16.56M credits, 6.46M TV episodes, and 568K matched IMDb ratings from 7 daily TMDB exports.',
+                    icon: 'fa-solid fa-database',
+                },
+                {
+                    value: '6.7x NDCG@10',
+                    label: 'Zero-Leakage 100K Eval',
+                    detail:
+                        '200-seed retrieval (graph_score = 0): 28.0% vs 5.5% HitRate@10 overall (20.2 ms p50 CPU); rescued 50-seed Indian slice from 0.0% to 12.0% HitRate@10.',
+                    icon: 'fa-solid fa-chart-line',
+                },
+                {
+                    value: '45K Indian',
+                    label: '12 Languages & 139 Regions',
+                    detail:
+                        'langfam:indian grouping, 2x weighted Indian music composers, IMDb Bayesian rating shrinkage, and 128K+ India OTT rows (JioHotstar, Prime, Netflix, Zee5, Sony LIV).',
+                    icon: 'fa-solid fa-globe',
+                },
+                {
+                    value: '270K+ Titles',
+                    label: '3D Clustering & 85 Tests',
+                    detail:
+                        'Latest run clustered 270,785 ds_eligible titles into 96 MiniBatchKMeans clusters (0.2411 sampled cosine silhouette) with WebGL2 GPU picking; 85/85 unittest checks passing.',
                     icon: 'fa-solid fa-cubes',
-                },
-                {
-                    value: '7',
-                    label: 'TMDB ID Inventories',
-                    detail:
-                        'Daily Movie, TV, People, Collections, Networks, Keywords, and Production Company exports.',
-                    icon: 'fa-solid fa-layer-group',
-                },
-                {
-                    value: '5',
-                    label: 'Recommendation Workflows',
-                    detail:
-                        'Personal picks, themed lanes, watchlist ranking, similar-title retrieval, and semantic vibe search.',
-                    icon: 'fa-solid fa-ranking-star',
-                },
-                {
-                    value: '2',
-                    label: 'Media Types',
-                    detail:
-                        'Movie and TV records have separate extraction and eligibility rules.',
-                    icon: 'fa-solid fa-film',
                 },
             ],
             screenshotsHeading: 'Inside the Recommender Lab',
             screenshotsIntro:
-                'Captured dashboard views show the ingestion controls, ranking workflows, and clustering output. Counts and results are dataset snapshots.',
+                'Captured dashboard views show ingestion controls, multi-scenario ranking, and 3D clustering output. Counts in screenshots reflect the dataset snapshot at capture time.',
             screenshots: [
                 {
                     src: 'projects/cinescope-recommender-lab/screenshots/ingestion-exports.png',
@@ -542,72 +543,86 @@ export const PROJECTS: ProjectDetails[] = [
                     badge: 'Clustering · Captured run',
                     title: '3D Movie & TV Projection',
                     caption:
-                        'A captured run visualizes about 157K titles across 96 MiniBatchKMeans clusters. Silhouette is sampled and is a clustering diagnostic, not a recommendation-quality measure.',
+                        'Captured visual snapshot showing ~157K titles across 96 MiniBatchKMeans clusters (the latest recorded run scaled to 270,785 ds_eligible titles at 0.2411 sampled cosine silhouette). Silhouette is a clustering diagnostic, not a ranking metric.',
                 },
             ],
             highlightsHeading: 'What the Lab Does',
             highlightsIntro:
-                'The dashboard exposes data coverage, feature choices, effective algorithms, and recommendation results instead of presenting a ranking as a black box.',
+                'Every stage from daily TMDB export ingestion and SQLite query plans to feature views, taste-island reranking, and read-only offline evaluation stays transparent and reproducible.',
             highlights: [
                 {
-                    title: 'Inventory Ingestion & Recovery',
+                    title: 'Resumable Ingestion & 8 Deep-Mining Pipelines',
                     description:
-                        'Compares daily export snapshots, tracks enrichment by media type and TMDB ID, and separates missing, pending, failed, not-found, and excluded records.',
+                        'Concurrent keep-alive HTTP workers (40 RPS pacing, global 429/503 backoff, future-canceling circuit breaker), atomic 7-export diffs, IMDb TSV sync, TV season/episode and collection mining, FTS5 search, and regex SEO-spam cleanup.',
                     icon: 'fa-solid fa-arrows-rotate',
-                    tags: ['TMDB exports', 'SQLite', 'Retry & resume'],
+                    tags: ['Keep-Alive Pool', '8 Miners', 'FTS5 & Spam Filter'],
                 },
                 {
-                    title: 'Hybrid Recommendation Experiments',
+                    title: '3-View <=108-Dim Feature Space & Composer/List Signals',
                     description:
-                        'Combines text and metadata signals (including genres, keywords, credits, graph links, and local taste signals) across five recommendation workflows.',
+                        'Fuses L2-normalized TF-IDF/SVD text (0.44), structured metadata + Original Music Composer (2x Indian weight) + Writer + TMDB curated-list co-occurrence (0.50), and scalar quality/velocity (0.06) in a revision-keyed LRU cache; a SQLite CROSS JOIN query-plan fix cut media_credits load by >30x.',
+                    icon: 'fa-solid fa-layer-group',
+                    tags: ['TF-IDF/SVD', 'Composers & Lists', 'SQLite CROSS JOIN'],
+                },
+                {
+                    title: 'Multi-Centroid Taste Islands, Repulsion & MMR',
+                    description:
+                        'Imports CineScope v1 JSON backups locally, partitions watch history into K-Means taste islands, applies a negative repulsion centroid for disliked or dropped titles, and runs vectorized np.argpartition shortlisting + MMR (0.22) diversity reranking with cold-start fallback.',
                     icon: 'fa-solid fa-ranking-star',
-                    tags: ['TF-IDF/LSA', 'Metadata', 'Match explanations'],
+                    tags: ['K-Means Islands', 'Negative Repulsion', 'MMR (0.22)'],
                 },
                 {
-                    title: 'Clustering With Explicit Trade-offs',
+                    title: 'Leakage-Free Offline RecSys Benchmark (eval_offline.py)',
                     description:
-                        'Auto mode uses HDBSCAN up to 30,000 records and MiniBatchKMeans above that; explicit K-Means switches to MiniBatchKMeans above 4,000. The dashboard records the effective algorithm and projects results in 3D.',
-                    icon: 'fa-solid fa-diagram-project',
-                    tags: ['HDBSCAN', 'MiniBatchKMeans', 'WebGL2'],
-                },
-                {
-                    title: 'Evaluation With Clear Boundaries',
-                    description:
-                        'Keeps run settings and sampled silhouette diagnostics visible, while distinguishing cluster separation from recommendation quality.',
+                        'Strictly read-only (mode=ro) 100,144-item evaluation with graph_score = 0 and same-collection exclusion: multi_view_content_hybrid hit 0.0533 NDCG@10 (6.7x vs 0.0079 text-only), 28.0% HitRate@10 (5.1x), and 20.2 ms p50 / 29.9 ms p95 CPU latency; rescued Indian cinema (N=50) from 0.0000 to 0.0386 NDCG@10 and 7.2x Recall@20 (0.0244 vs 0.0034).',
                     icon: 'fa-solid fa-chart-line',
-                    tags: ['Run diagnostics', 'Sampled silhouette', 'Offline research'],
+                    tags: ['Zero Leakage', '100K Retrieval', 'Indian Slice'],
+                },
+                {
+                    title: 'Controlled Ablations & Indian OTT Filtering',
+                    description:
+                        '5-fold masked watch-history ablations (301 watched items) quantified MMR\'s trade-off (+36.2% ILD@10 for -7.9% Recall@10) and curated-list co-occurrence lift (+12.9% Recall@10, +10.2% NDCG@10), paired with 139-region flatrate OTT filtering (128,774 India provider rows).',
+                    icon: 'fa-solid fa-sliders',
+                    tags: ['+36.2% ILD@10', '+12.9% Recall@10', '139-Region OTT'],
+                },
+                {
+                    title: 'Scale-Adaptive 3D Clustering & Integrity Diagnostics',
+                    description:
+                        'Auto-switches from HDBSCAN + UMAP (<=30K) to MiniBatchKMeans + TruncatedSVD (270K+ titles) feeding a raw WebGL2 (#version 300 es) 3D point cloud, backed by shallow/deep SQLite integrity audits and 85/85 passing unittest cases.',
+                    icon: 'fa-solid fa-diagram-project',
+                    tags: ['HDBSCAN / UMAP', 'WebGL2 3D', '85/85 Tests'],
                 },
             ],
             architectureIntro:
-                'A local research pipeline that keeps inventory state, optional user-library signals, and experiment outputs inspectable across each stage.',
+                'A four-layer local Python architecture keeping ingestion state, SQLite storage, in-memory multi-view retrieval, and WebGL2 visualization cleanly separated and auditable.',
             architecture: [
                 {
-                    layer: '01 · Data Sources',
-                    title: 'TMDB Inventories & Metadata',
+                    layer: '01 · Concurrent Ingestion & Deep Mining',
+                    title: '7 Daily Exports & Keep-Alive Workers',
                     description:
-                        'Downloads daily ID exports, compares inventory changes, and enriches Movie and TV records through paced, retryable requests.',
-                    technologies: ['TMDB API', 'Seven exports', 'Retryable ingestion'],
+                        '7 daily TMDB exports + keep-alive ThreadPoolExecutor workers (tmdb_ingest.py, deep_mining.py), IMDb ratings sync, TV seasons/collections mining, atomic export diffs, and circuit-breaker recovery.',
+                    technologies: ['TMDB Exports', 'Keep-Alive Pool', 'IMDb TSV', 'Circuit Breaker'],
                 },
                 {
-                    layer: '02 · Catalog & State',
-                    title: 'SQLite Catalog and Run Tracking',
+                    layer: '02 · 27.3 GB SQLite WAL & FTS5 Store',
+                    title: '59-Table Normalized Catalog & Revision Cache',
                     description:
-                        'Stores records by (media_type, tmdb_id), export snapshots, enrichment outcomes, and operation history. Optional CineScope backups are imported locally.',
-                    technologies: ['SQLite', 'ID-level status', 'Local backup import'],
+                        '59-table normalized schema (catalog_store.py) with WAL mode, 1 GB mmap, CROSS JOIN index-driven feature loaders, zlib raw payloads, FTS5 search, O(1) row/revision triggers, and local CineScope v1 import.',
+                    technologies: ['SQLite WAL', 'FTS5', 'zlib BLOBs', 'CROSS JOIN'],
                 },
                 {
-                    layer: '03 · Features & Ranking',
-                    title: 'Text, Metadata, and User Signals',
+                    layer: '03 · Multi-View RecSys & Offline Eval',
+                    title: 'SVD/TF-IDF Retrieval, MMR & Read-Only Eval',
                     description:
-                        'Builds text and structured features from synopsis/review text, genres, keywords, credits, TMDB links, and locally imported taste signals.',
-                    technologies: ['TF-IDF/LSA', 'scikit-learn', 'Hybrid scoring'],
+                        'In-memory float32 SVD + SciPy CSR TF-IDF (clustering.py, recommender.py, eval_offline.py), composer/writer and curated-list signals, np.argpartition shortlisting, K-Means taste islands, negative repulsion, MMR reranking, and read-only Recall@K/NDCG@K/ILD@K benchmarking.',
+                    technologies: ['NumPy / SciPy', 'TF-IDF/SVD', 'MMR', 'eval_offline.py'],
                 },
                 {
-                    layer: '04 · Analysis & Interface',
-                    title: 'Clustering and Local Dashboard',
+                    layer: '04 · Local Threading Server & WebGL2 UI',
+                    title: 'Stdlib HTTP API & GPU-Picked 3D Galaxy',
                     description:
-                        'Runs density or centroid-based clustering, projects titles into an interactive 3D view, and exposes recommendation results and run diagnostics in the browser.',
-                    technologies: ['HDBSCAN', 'UMAP', 'MiniBatchKMeans', 'WebGL2'],
+                        'Stdlib ThreadingHTTPServer (dashboard.py) with 20+ localhost/Origin-guarded gzip JSON endpoints, modular vanilla JS UI, and raw WebGL2 3D galaxy with GPU color-ID picking.',
+                    technologies: ['ThreadingHTTPServer', 'Gzip JSON', 'Vanilla JS', 'WebGL2'],
                 },
             ],
             relatedProject: {
@@ -622,7 +637,7 @@ export const PROJECTS: ProjectDetails[] = [
             availabilityHeading: 'Scope & Local Setup',
             availabilityIcon: 'fa-solid fa-flask',
             availabilityNote:
-                'Runs locally on Python 3.11+ with a TMDB read key for export downloads and metadata enrichment. Feature matrices are built in memory and silhouette is sampled. Does not include a serving API, online learning, or A/B testing.',
+                'Runs locally on Python 3.11+ (CPU-only, stdlib + numpy/scipy/scikit-learn/umap-learn, 85/85 unit tests passing) with a TMDB read key. Scope boundaries: exact in-memory NumPy/CSR retrieval (no dense neural embeddings or vector DB), no LLM/VLM calls, no production serving API, and no online A/B testing; offline ranking metrics come from read-only eval_offline.py runs.',
         },
     },
     {

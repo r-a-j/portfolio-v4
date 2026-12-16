@@ -244,7 +244,7 @@ export const PROJECTS: ProjectDetails[] = [
                 'Add titles, log OLED reactions, and watch the on-device For You ranker adapt with zero login',
             ],
             overview:
-                'CineScope is a closed-source Android and Web discovery platform owned end-to-end across ~22 months (482 commits, 112 PRs, 20 releases to v2.3.4, ~75K prod LOC). Built with Angular 21, Ionic 8, Capacitor 8, RxDB 16, and a hardened 10-endpoint Vercel serverless gateway, it pairs a 9-model Gemini LLM/VLM cascade and in-app AI Inbox extraction with an on-device 3-stage For You recommender covering 19 Indian/South Asian languages and regional OTT catalogs.',
+                'CineScope is a closed-source Android and Web discovery platform owned end-to-end across ~22 months (20 releases to v2.3.4, 16/16 VLM Precision/Recall, and 472 tests). Built with Angular 21, Ionic 8, Capacitor 8, RxDB 16, and a hardened 10-endpoint Vercel serverless gateway, it pairs a 9-model Gemini LLM/VLM cascade and in-app AI Inbox extraction with an on-device 3-stage For You recommender covering 19 Indian/South Asian languages and regional OTT catalogs.',
             metrics: [
                 {
                     value: '482 Commits',

@@ -4,13 +4,14 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     title: 'Machine Learning & Computer Vision',
     summary:
-      'Production segmentation, object detection, active-learning annotation pipelines, and applied multimodal LLM features.',
+      'Production segmentation, object detection, human-in-the-loop pre-annotation pipelines, ONNX Runtime edge inference, and applied multimodal LLM features.',
     groupIcon: 'fa-solid fa-eye',
     skills: [
       { name: 'PyTorch', icon: 'technologies/pytorch.svg' },
       { name: 'OpenCV', icon: 'technologies/opencv.svg' },
-      { name: 'YOLOv8', icon: 'technologies/ultralytics.svg' },
-      { name: 'U²-Net', faIcon: 'fa-solid fa-diagram-project' },
+      { name: 'YOLOv8 / v9', icon: 'technologies/ultralytics.svg' },
+      { name: 'FPN / U2-Net', faIcon: 'fa-solid fa-diagram-project' },
+      { name: 'ONNX Runtime', faIcon: 'fa-solid fa-microchip' },
       { name: 'SAM 2.1', icon: 'technologies/meta.svg' },
       { name: 'Label Studio', faIcon: 'fa-solid fa-tags' },
       { name: 'Google Gemini', icon: 'technologies/gemini.svg' },
@@ -19,7 +20,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: 'TensorFlow', icon: 'technologies/tensorflow.svg' },
     ],
     usedIn:
-      'PartikelART VDA 19.1 inspection (< 60s on-site analysis, ~10× faster dataset labeling), CineScope Gemini search & inbox capture, ADVISORI Bedrock hackathon.',
+      'PartikelART inspection (FPN 0.8670 val Dice, 4-12s mobile ONNX WASM analysis, ~10x faster Label Studio pre-annotation), VDA 19.1 YOLOv8s/v9c-seg benchmarks, CineScope Gemini search & inbox capture, ADVISORI Bedrock hackathon.',
   },
   {
     title: 'Statistics & Bayesian Modeling',
@@ -61,7 +62,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: 'Tailwind CSS', icon: 'technologies/tailwindcss.svg' },
     ],
     usedIn:
-      'PartikelART Nx monorepo (3,000+ particles/frame UI), CineScope (Live Web & Google Play Beta), ADVISORI Roomify, and Xcellence-IT.',
+      'PartikelART Nx monorepo (4,455-particle regression-tested CV pipeline & 3,000+ particle UI), CineScope (Live Web & Google Play Beta), ADVISORI Roomify, and Xcellence-IT.',
   },
   {
     title: 'Cloud, Data & DevOps',
@@ -82,7 +83,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: 'pnpm', icon: 'technologies/pnpm.svg' },
     ],
     usedIn:
-      'PartikelART Azure-to-Label-Studio retraining pipeline, CineScope Play App Signing & proxy, and Xcellence-IT Docker containerization & multi-source Power BI reports.',
+      'PartikelART Azure Blob to Label Studio data sync & GH200 S3-compatible CLI training workflows, CineScope Play App Signing & proxy, and Xcellence-IT Docker containerization & multi-source Power BI reports.',
   },
 ];
 

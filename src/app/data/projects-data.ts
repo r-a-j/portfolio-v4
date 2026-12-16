@@ -4,186 +4,192 @@ export const PROJECTS: ProjectDetails[] = [
     {
         id: 'metal-nonmetal-classification',
         title: 'Particle Classification & Segmentation (VDA 19.1)',
-        description: 'Deep learning classification and segmentation of metallic, non-metallic, and fiber particles across microscope and mobile images, from TU Dortmund PoC to production at PartikelART.',
+        description: '2024 VDA 19.1 vision benchmark (YOLOv8s/n/m detection, YOLOv9c-seg / YOLOv8s-seg instance segmentation, CNN & MobileNetV2 classification) whose glare error analysis led directly to PartikelART production.',
         thumbnail: 'projects/metal-nonmetal-classification/metal-nonmetal-classification_thumb.webp',
         githubLink: 'https://github.com/r-a-j/Particle-Classification-and-Segmentation',
         githubReadmeUrl: 'https://raw.githubusercontent.com/r-a-j/Particle-Classification-and-Segmentation/refs/heads/main/README.md',
-        techStack: ['Python', 'TensorFlow', 'PyTorch', 'YOLOv8', 'U-Net', 'OpenCV', 'Gradio', 'TypeScript'],
+        techStack: ['Python', 'PyTorch', 'TensorFlow', 'YOLOv8', 'YOLOv9-seg', 'U-Net', 'OpenCV', 'Gradio', 'TypeScript'],
         rating: 5,
         category: 'Deep Learning',
         year: 2024,
         language: 'Python',
         caseStudy: {
-            context: 'TU Dortmund · Industrial Data Science 2',
-            role: 'Team of 5 · U-Net, Mobile CNN & Gradio App',
+            context: 'TU Dortmund · Industrial Data Science 2 (2024 Research)',
+            role: 'Team of 5 · U-Net, MobileNetV2, Gradio App & Error Analysis',
             subtitle:
-                'Classifying metallic and non-metallic contaminants across high-resolution microscope images and low-resolution smartphone photos. This university project led directly to my 2-year engineering role at PartikelART Solution GmbH.',
+                'Benchmarking object detection, instance segmentation, and classification of metallic vs. non-metallic contaminants across microscope and smartphone domains. Its confusion-matrix glare analysis led directly to my two-year Applied ML role at PartikelART Solution GmbH.',
             metrics: [
                 {
-                    value: '54,540',
-                    label: 'Particle Images',
-                    detail: '53,880 microscope crops (19,206 metal, 34,674 non-metal) plus 660 mobile phone captures provided by PartikelART.',
+                    value: '0.8245 mAP@0.5',
+                    label: 'YOLOv8s Mobile Detect (Val)',
+                    detail: 'Best mAP@0.5 0.8245 (ep 144: P 0.7925, R 0.7667, F1 0.7794) and 0.6492 mAP@0.5:0.95; PR AP 0.834 metal / 0.806 nonmetal.',
                 },
                 {
-                    value: '97% / 88%',
-                    label: 'CNN Val Accuracy',
-                    detail: 'Custom 128×128 grayscale CNN hit 97% (AP 0.97–1.00) on microscope images; fine-tuned MobileNetV2 reached 88% on mobile.',
+                    value: '0.7173 Mask mAP',
+                    label: 'YOLOv9c-seg Microscope (Val)',
+                    detail: 'Best Mask mAP@0.5 0.7173 and Mask mAP@0.5:0.95 0.5363 (Box mAP@0.5 0.7128, 0.5652 mAP@0.5:0.95); YOLOv8s-seg hit 0.7329 Box / 0.6842 Mask mAP@0.5.',
                 },
                 {
-                    value: '0.82 mAP@0.5',
-                    label: 'YOLOv8n Detection',
-                    detail: '0.756 mAP@0.5 on microscope detection, 0.717 mask mAP@0.5 on instance segmentation, and 0.820 mAP@0.5 on mobile.',
+                    value: '0.97 / 1.00 AP',
+                    label: 'CNN & MobileNetV2 (Val)',
+                    detail: 'Microscope HD CNN reached 0.97 (metal) and 1.00 (nonmetal) PR AP (~96% peak val acc); MobileNetV2 hit 90.15% initial / 87.88% fine-tuned val acc (132 val samples).',
                 },
                 {
-                    value: '1st Place',
-                    label: 'Hired & Award-Winning',
-                    detail: 'PartikelART co-founder Dr.-Ing. Ronny Zwinkau hired me after the final presentation; we later won 1st Place at TU Start-up Award 2025.',
+                    value: '31% Glare Error',
+                    label: 'Key Finding -> Production',
+                    detail: 'Mobile confusion matrix exposed 31% of nonmetal particles misclassified as metal under phone glare, directly motivating PartikelART\'s cross-polarization pipeline.',
                 },
             ],
             problem:
-                'In automotive, battery, and electronics manufacturing, microscopic metal chips and stray fibers left on components can cause short circuits or premature wear. Traditional technical cleanliness checks depend on lab microscopes and slow manual inspection. Partnering with PartikelART Solution GmbH, our 5-student team tested whether lightweight vision models could classify and segment metal vs. non-metal particles across two very different domains: 53,880 high-resolution microscope images and just 660 low-resolution mobile phone captures.',
+                'In automotive & industrial inspection, microscopic metallic chips and non-metallic debris on components can cause short circuits or premature wear. Traditional VDA 19.1 cleanliness checks rely on slow laboratory microscopy. In this 2024 TU Dortmund research collaboration with PartikelART Solution GmbH, our 5-student team benchmarked whether lightweight vision models could detect, segment, and classify metal vs. non-metal contaminants across high-resolution microscope captures and low-resolution smartphone photos.',
             ownership:
-                'Within Group 3 (5 M.Sc. Data Science students), I built and iterated on the custom Keras U-Net segmentation pipeline (including scripts converting YOLO bounding boxes into binary masks across 5 training runs with LR scheduling and augmentation), trained and exported the MobileNetV2 transfer-learning classifier to TensorFlow Lite, and wrote the Gradio web app combining YOLOv8 detection, OpenCV contour-based CNN inference, and a 17-transform augmentation utility. I also wrote the individual evaluation report comparing the trained architectures.',
-            approachHeading: 'Data, Models & Evaluation',
+                'Within Group 3 (5 M.Sc. Data Science students), I built and iterated on the custom Keras U-Net segmentation pipeline (including scripts converting YOLO bounding boxes into binary masks across 5 runs with LR scheduling and augmentation), trained and exported the MobileNetV2 transfer-learning classifier to TensorFlow Lite, and wrote the Gradio web app combining YOLO detection, OpenCV contour-based CNN inference, and a 17-transform augmentation utility. I also authored the evaluation and confusion-matrix error analysis comparing all architectures.',
+            approachHeading: 'Data, Models & Confusion-Matrix Analysis',
             approach: [
                 {
                     label: '01 · Data & Labeling',
                     title: 'Microscope vs. Mobile Phone Domains',
                     description:
-                        'Standardized microscope crops to 128×128 grayscale for CNN training with geometric augmentation (rotation, shifts, shear, zoom, flips). Manually labeled 1,024 full images at 640×640 with bounding boxes and masks in makesense.ai (70/15/15 split) for YOLOv8 and U-Net.',
+                        'Standardized microscope crops to 128x128 grayscale for CNN classification with geometric augmentation (rotation, shifts, shear, zoom, flips). Annotated 1,024 full images at 640x640 with bounding boxes and instance masks (2,657 labeled boxes across metal/nonmetal) for YOLO and U-Net experiments.',
                 },
                 {
-                    label: '02 · Model Comparison',
-                    title: 'CNN, MobileNetV2, YOLOv8n & U-Net',
+                    label: '02 · Multi-Task Benchmark',
+                    title: 'YOLOv8s/n/m, YOLOv9c-seg, CNN & U-Net',
                     description:
-                        'Benchmarked a 3-block Conv2D + BatchNorm + Dropout CNN on microscope crops, two-stage frozen/fine-tuned MobileNetV2 on mobile captures (with TFLite export), YOLOv8n for detection and instance segmentation, and a scratch 640×640 U-Net for binary masks.',
+                        'Benchmarked Ultralytics YOLOv8s (mobile), YOLOv8n and YOLOv8m (microscope) for 2-class object detection, YOLOv9c-seg and YOLOv8s-seg for instance segmentation, a 3-block Conv2D CNN (microscope HD) and two-stage MobileNetV2 (mobile, TFLite export) for classification, plus a scratch 640x640 Keras U-Net.',
                 },
                 {
-                    label: '03 · Demo & Error Analysis',
-                    title: 'Gradio Prototype & Failure Diagnosis',
+                    label: '03 · Confusion-Matrix Diagnosis',
+                    title: 'Quantifying Glare & Background Failure Modes',
                     description:
-                        'Packaged inference into a 3-tab Gradio interface for interactive image testing and augmentation. Audited validation curves and failure cases across reflective non-metals, dense filter backgrounds, and the tiny mobile sample split.',
+                        'Packaged inference into a 3-tab Gradio interface and audited Ultralytics validation curves and confusion matrices. Isolated two concrete bottlenecks: 31% of mobile nonmetal particles misclassified as metal under smartphone specular glare, and microscope background false positives concentrated on nonmetal debris.',
                 },
             ],
             resultsTable: {
-                title: 'University PoC Benchmark (IDS 2)',
+                title: 'Verified 2024 VDA 19.1 Validation Benchmark (Ultralytics & Keras Val Splits)',
                 subtitle:
-                    'Comparison across high-resolution microscope images (53,880 crops) and low-resolution mobile captures (660 images).',
-                columns: ['Model', 'Image Source', 'Train Acc', 'Val Acc / mAP@0.5', 'Val Loss'],
+                    'Exact validation-split metrics extracted from saved results.csv, PR curves, and training logs across microscope and mobile domains.',
+                columns: ['Model', 'Task & Domain', 'Split / Sample', 'Primary Val Metric', 'Secondary Val Metrics'],
                 rows: [
                     {
-                        cells: ['Custom CNN (128×128 Grayscale)', 'Microscope (53,880)', '97%', '97% (AP 0.97 / 1.00)', '0.20'],
+                        cells: ['YOLOv8s (200 ep.)', '2-Class Detect · Mobile', 'Ultralytics Val', '0.8245 mAP@0.5 (ep 144)', '0.6492 mAP@0.5:0.95 · P 0.7925 / R 0.7667 / F1 0.7794 · PR AP 0.834 / 0.806'],
                         highlight: true,
                     },
                     {
-                        cells: ['MobileNetV2 (Two-Stage Fine-Tune)', 'Mobile Phone (660)', '93%', '88%', '0.30'],
+                        cells: ['YOLOv8n (100 ep.)', '2-Class Detect · Microscope HD', 'Ultralytics Val', '0.7621 mAP@0.5 (ep 84)', '0.5257 mAP@0.5:0.95 · PR AP 0.790 metal / 0.721 nonmetal (0.756 all)'],
                     },
                     {
-                        cells: ['YOLOv8n (Object Detection)', 'Microscope (100 ep.)', '75%', '75% · 0.756 mAP@0.5', '3.32'],
+                        cells: ['YOLOv8m (100 ep.)', '2-Class Detect · Microscope', 'Val (460 GT objs)', '0.7578 mAP@0.5 (ep 68)', '0.5176 mAP@0.5:0.95 · Low cross-class error (4.3%-6.6%); BG FPs on nonmetal'],
                     },
                     {
-                        cells: ['YOLOv8n (Instance Segmentation)', 'Microscope (100 ep.)', '71%', '71% · 0.717 Mask mAP', '1.61'],
+                        cells: ['YOLOv9c-seg (100 ep.)', 'Instance Seg · Microscope', 'Ultralytics Val', '0.7173 Mask mAP@0.5', '0.5363 Mask mAP@0.5:0.95 · Box 0.7128 mAP@0.5 / 0.5652 mAP@0.5:0.95'],
                     },
                     {
-                        cells: ['YOLOv8n (Object Detection)', 'Mobile Phone (200 ep.)', '66%*', '0.820 mAP@0.5 (peak ep. 144)', '1.41'],
+                        cells: ['YOLOv8s-seg (471 ep.)', 'Instance Seg · Microscope', 'Ultralytics Val', '0.6842 Mask mAP@0.5', '0.7329 Box mAP@0.5 · 0.4946 Mask mAP@0.5:0.95'],
                     },
                     {
-                        cells: ['Custom U-Net (Box-Derived Masks)', 'Mobile Phone (50 ep.)', '49–55%', '32–92% (unstable)', '0.28'],
+                        cells: ['Microscope HD CNN', '2-Class Clf · Microscope', 'Validation Split', 'PR AP 0.97 / 1.00', '~96% peak val accuracy over 21 epochs (metal 0.97, nonmetal 1.00 AP)'],
+                    },
+                    {
+                        cells: ['MobileNetV2 (128x128)', '2-Class Clf · Mobile', 'Val (132 samples)', '90.15% Initial Val Acc', '87.88% fine-tuned val acc (58 metal, 74 nonmetal); exported to TFLite'],
+                    },
+                    {
+                        cells: ['Keras U-Net (50 ep.)', 'Binary Seg · Box Masks', 'Validation Split', '92.52% Peak Val Acc', 'Unstable (32.82% at ep 49; 0.2219 best val loss) due to coarse box masks'],
                     },
                 ],
                 footnote:
-                    '*Mobile YOLOv8n peaked at 0.825 mAP@0.5 at epoch 144 before overfitting by epoch 200 (0.665 mAP@0.5), exposing the 660-image data bottleneck. U-Net trained on masks approximated from rectangular YOLO boxes oscillated heavily across epochs.',
+                    'All figures above are validation-split metrics (no separate held-out test set). Mobile YOLOv8s peaked at 0.8245 mAP@0.5 (ep 144) before overfitting to 0.6653 by ep 200. Normalized mobile confusion matrix revealed 31% of nonmetal instances were misclassified as metal under phone glare.',
             },
             figuresHeading: 'Validation Predictions & Curves',
             figuresIntro:
-                'Unedited validation batches and evaluation curves from the TU Dortmund IDS 2 repository. Click any figure to inspect full resolution.',
+                'Unedited validation batches and evaluation curves from the 2024 TU Dortmund IDS 2 benchmark. Click any figure to inspect full resolution.',
             figures: [
                 {
                     src: 'projects/metal-nonmetal-classification/yolo-microscope-segment.webp',
-                    badge: 'YOLOv8n-Seg · Microscope',
+                    badge: 'YOLOv9c-seg · Microscope',
                     title: 'Microscope Instance Segmentation',
                     caption:
-                        'Pixel masks on textured filter membranes isolating a reflective metallic flake (metal 0.9) and a looped non-metal fiber strand.',
+                        'Validation instance masks on textured filter membranes isolating reflective metallic flakes and looped non-metal fibers (0.7173 Mask mAP@0.5).',
                     surface: 'dark',
                 },
                 {
                     src: 'projects/metal-nonmetal-classification/yolo-mobile-detect.webp',
-                    badge: 'YOLOv8n · Mobile',
+                    badge: 'YOLOv8s · Mobile',
                     title: 'Mobile Phone Detection Batch',
                     caption:
-                        'Validation predictions on smartphone photos detecting spiral metal shavings, rings, and chips alongside non-metal fragments.',
+                        'Validation predictions on smartphone photos detecting metallic shavings and chips alongside non-metal fragments (0.8245 peak mAP@0.5).',
                     surface: 'dark',
                 },
                 {
                     src: 'projects/metal-nonmetal-classification/yolo-microscope-detect.webp',
-                    badge: 'YOLOv8n · Microscope',
-                    title: 'Microscope Detection Grid (4×4)',
+                    badge: 'YOLOv8n / m · Microscope',
+                    title: 'Microscope Detection Grid (4x4)',
                     caption:
-                        'Holdout microscope batch showing solid detection on isolated metallic particles and overlapping boxes on dark clustered debris.',
+                        'Validation microscope batch showing strong recall on isolated metallic particles and background false positives concentrated on textured non-metal debris.',
                     surface: 'dark',
                 },
                 {
                     src: 'projects/metal-nonmetal-classification/cnn-microscope-pr-curve.webp',
-                    badge: 'Custom CNN · PR Curve',
+                    badge: 'Microscope HD CNN · PR Curve',
                     title: 'CNN Precision-Recall (Microscope)',
                     caption:
-                        'Average Precision of 0.97 for metal (met) and 1.00 for non-metal (nichtmet) on the microscope holdout split.',
+                        'Precision-Recall curve achieving Average Precision of 0.97 for metal (met) and 1.00 for non-metal (nichtmet) on microscope crops.',
                     surface: 'light',
                 },
                 {
                     src: 'projects/metal-nonmetal-classification/yolo-mobile-pr-curve.webp',
-                    badge: 'YOLOv8n · PR Curve',
-                    title: 'YOLOv8n Precision-Recall (Mobile)',
+                    badge: 'YOLOv8s · PR Curve',
+                    title: 'YOLOv8s Precision-Recall (Mobile)',
                     caption:
-                        'Peak mobile detection performance reaching 0.820 mAP@0.5 (0.834 metal, 0.806 non-metal) from 660 phone captures.',
+                        'Mobile detection Precision-Recall curve reaching 0.820 mAP@0.5 (0.834 metal, 0.806 nonmetal) at peak checkpoint selection.',
                     surface: 'light',
                 },
                 {
                     src: 'projects/metal-nonmetal-classification/unet-training-curves.webp',
-                    badge: 'U-Net · Diagnostics',
+                    badge: 'Keras U-Net · Diagnostics',
                     title: 'U-Net Instability Diagnostics',
                     caption:
-                        'Training loss dropped smoothly while validation accuracy swung from 32% to 92%, directly showing why box-derived masks fail on fine particle contours.',
+                        'Training loss dropped smoothly while validation accuracy swung from 92.52% down to 32.82% by epoch 49, showing why box-derived masks fail on fine contours.',
                     surface: 'light',
                 },
             ],
             followUp: {
-                eyebrow: 'Oct 2024 – Nov 2026 · Production Continuation',
-                title: 'How This Grew Into Production at PartikelART',
+                eyebrow: 'Oct 2024 - Nov 2026 · Production Continuation at PartikelART',
+                title: 'How This Research Led Directly Into Production at PartikelART',
                 intro:
-                    'During the final Industrial Data Science 2 presentation, PartikelART co-founder Dr.-Ing. Ronny Zwinkau was sitting in the audience. Based on the results and the next-step architecture ideas I presented, he brought me onto the startup in October 2024 as a Machine Learning & Software Engineer, and in 2025 our team went on to win 1st Place at the TU Start-up Award. Moving from a classroom prototype to VDA 19.1 / ISO 16232 factory inspection exposed four practical problems that standard bounding boxes could not handle:',
+                    'Following the final Industrial Data Science 2 presentation, PartikelART co-founder Dr.-Ing. Ronny Zwinkau hired me in October 2024 as an Applied ML & Computer Vision Engineer (Working Student), and in 2025 our team won 1st Place at the TU Start-up Award. Translating the 2024 research findings into automotive & industrial VDA 19.1 / ISO 16232 production drove four concrete architectural shifts:',
                 items: [
                     {
-                        title: '5–10 µm Small Particles via Tiled U²-Net & ONNX',
+                        title: 'Production PyTorch FPN (0.8670 Val Dice) & Tiled ONNX WASM',
                         description:
-                            'Downsampling full filter scans wiped out sub-10 µm contaminants. Switched to multi-scale patchified U²-Net / U²-NetP models in PyTorch with overlapping sliding-window inference and ONNX export for mobile and server use.',
-                        tags: ['PyTorch', 'U²-Net', 'ONNX', 'Tiled Inference'],
+                            'Replaced whole-frame bounding boxes with PyTorch FPN (timm-mobilenetv3_large_100, 4.89M params, 0.8670 val Dice, 0.9942 val pixel acc on NVIDIA GH200 BF16) and quantized U2-NetP (-68.5% ONNX size via dynamic QUInt8). Shipped 512x512 sliding-window tiling (20% overlap) via 12-thread ONNX Runtime WASM achieving 4-12s analysis on iPhone 16 Pro (<60s SLA).',
+                        tags: ['PyTorch FPN', 'GH200 BF16', 'ONNX Runtime WASM', 'QUInt8'],
                     },
                     {
-                        title: 'Curved Fiber Length via Zhang-Suen Skeletonization',
+                        title: 'Cross-Polarization Photometry Solving the 31% Glare Error',
                         description:
-                            'Bounding boxes badly underestimate coiled or S-shaped fibers. Implemented Zhang-Suen topological thinning with precomputed 256-entry static LUTs in OpenCV/TypeScript alongside Feret Max/Min rotating calipers and inscribed-circle checks.',
-                        tags: ['OpenCV', 'TypeScript', 'Zhang-Suen LUT', 'VDA 19.1'],
+                            'Directly addressed the 2024 confusion-matrix finding (31% nonmetal misclassified as metal under mobile glare) by replacing RGB-only material classification with dual-shot polarized vs. non-polarized brightness/gloss photometry and local background gain normalization, fused with HSV saturation/value recovery.',
+                        tags: ['Cross-Polarization', 'HSV Recovery', 'OpenCV'],
                     },
                     {
-                        title: 'Cross-Polarization & Post-Inference HSV Recovery',
+                        title: 'Curved Fiber Metrology via Zhang-Suen Skeletonization',
                         description:
-                            'Pure RGB networks confused shiny plastics with metal and dropped faint translucent fibers. Added polarized vs. non-polarized gloss photometry with local background gain normalization plus HSV saturation and inverted-value mask refinement.',
-                        tags: ['Photometry', 'HSV Refinement', 'Morphology'],
+                            'Implemented deterministic OpenCV/TypeScript metrology measuring convex-hull Feret max/min calipers, distance-transform inscribed circles, and 256-entry LUT Zhang-Suen topological thinning with spur pruning for coiled fibers across 9 Illig size bins (0-25 um to >1000 um).',
+                        tags: ['Zhang-Suen LUT', 'Feret Calipers', 'VDA 19.1 / ISO 16232'],
                     },
                     {
-                        title: 'Active Learning With SAM 2.1 & Label Studio (~10× Faster)',
+                        title: 'Dockerized Label Studio Pre-Annotation & Optical QA (~10x Faster)',
                         description:
-                            'Hand-tracing dense filters took hours per scan. Built a custom Label Studio ML backend combining SAM 2.1 interactive masks, in-house U-Net pre-annotations with Douglas-Peucker polygon simplification, and Azure Blob retraining sync.',
-                        tags: ['SAM 2.1', 'Label Studio', 'Azure Blob', 'Active Learning'],
+                            'Built Dockerized human-in-the-loop pre-annotation backends integrating SAM 2.1 Hiera-Large (BF16/TF32) brush masks and U-Net approxPolyDP polygons with programmatic Azure Blob Storage sync (~10x faster labeling), backed by 4,455-particle CV regression tests, ORB/RANSAC rotational repeatability (74.1%-79.7%), and 9-trap reference optical microscope benchmarking.',
+                        tags: ['SAM 2.1 BF16', 'Label Studio', 'Azure Blob', 'ORB / RANSAC'],
                     },
                 ],
             },
             takeaways: [
-                'Crop-level classification is much easier than full-frame detection: the custom CNN reached 97% on pre-cropped microscope particles, while YOLOv8n sat at 0.756 mAP@0.5 because textured filter backgrounds add localization noise.',
-                'Label quality matters more than architecture tweaks: training U-Net on masks approximated from rectangular YOLO boxes caused 32%–92% validation swings. Accurate polygon and SAM masks later proved essential in production.',
-                'Small datasets overfit quickly without checkpoint selection: mobile YOLOv8n peaked at 0.825 mAP@0.5 around epoch 144 and fell to 0.665 by epoch 200.',
-                'Industrial computer vision under VDA 19.1 rarely stops at neural inference. Deterministic geometry (Feret calipers, skeleton length) and optical physics (cross-polarization) were what made measurements reliable on real parts.',
+                'Confusion-matrix error analysis drove the biggest production win: discovering that 31% of mobile nonmetal particles were misclassified as metal under smartphone glare motivated PartikelART\'s dual-shot cross-polarization pipeline.',
+                'Localization vs. classification gap: on microscope imagery, YOLOv8m kept cross-class confusion low (4.3%-6.6%) across 460 validation objects, while textured filter backgrounds drove background false positives on nonmetal debris.',
+                'Small validation sets and box-derived masks expose overfitting fast: mobile YOLOv8s peaked at 0.8245 mAP@0.5 (ep 144) before dropping to 0.6653 by ep 200, and box-approximated U-Net masks oscillated wildly until replaced by pixel-accurate SAM 2.1 / brush annotations in production.',
+                'Reliable VDA 19.1 metrology pairs lightweight neural segmentation (FPN, 0.8670 val Dice) with deterministic geometry (Feret calipers, Zhang-Suen skeleton length) and optical physics (cross-polarization).',
             ],
         },
     },

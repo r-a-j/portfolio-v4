@@ -20,10 +20,10 @@ export class HeroComponent implements OnDestroy {
 
   readonly coreFocus = [
     'PyTorch & OpenCV',
-    'YOLOv8 / U-Net / SAM 2.1',
+    'FPN / U2-Net / YOLOv8 / SAM 2.1',
+    'ONNX Runtime (WASM / INT8)',
     'Bayesian Stan & SBI',
     'Angular / NestJS / .NET',
-    'Applied AI (Gemini, AWS Bedrock)',
   ];
 
   readonly impactMetrics: ImpactMetric[] = [
@@ -33,14 +33,14 @@ export class HeroComponent implements OnDestroy {
       detail: '€6,000 Wilo-Foundation & €50,000 TU capital prize',
     },
     {
-      value: '< 60 sec',
-      label: 'Automated Visual Inspection',
-      detail: 'On-site U²-Net & OpenCV analysis replacing slow lab review',
+      value: '4-12 sec',
+      label: 'On-Device Visual Inspection',
+      detail: 'Tiled FPN (0.8670 val Dice) + ONNX WASM & OpenCV on iPhone 16 Pro (<60s SLA)',
     },
     {
-      value: '~10×',
-      label: 'Faster CV Annotation',
-      detail: 'Label Studio active-learning backend with SAM 2.1',
+      value: '~10x',
+      label: 'Faster CV Labeling',
+      detail: 'Dockerized Label Studio pre-annotation (SAM 2.1 BF16 & U-Net)',
     },
     {
       value: 'Live App',

@@ -14,10 +14,10 @@ export interface AboutReferenceLink {
 
 export const ABOUT_CONTENT = {
     heading: 'About',
-    tldr: 'Machine Learning, Computer Vision, and Full-Stack Applied AI Engineer based in Dortmund, Germany. M.Sc. Data Science student at TU Dortmund and former core engineer at PartikelART Solution GmbH (Oct 2024 – Nov 2026; 1st place, TU Start-up Award 2025). Currently open to my next engineering or applied ML role.',
+    tldr: 'Machine Learning, Computer Vision, and Full-Stack Applied AI Engineer based in Dortmund, Germany. M.Sc. Data Science student at TU Dortmund and former Applied ML & Computer Vision Engineer at PartikelART Solution GmbH (Oct 2024 - Nov 2026; 1st place, TU Start-up Award 2025). Currently open to my next engineering or applied ML role.',
     paragraphs: [
-        'My background combines full-stack software engineering (.NET Core, Angular, Spring Boot, NestJS, Capacitor) with applied machine learning (PyTorch, OpenCV, U²-Net, SAM 2.1, Bayesian statistics). I focus on shipping reliable systems where accuracy, speed, and usability matter.',
-        'At PartikelART (Oct 2024 – Nov 2026), I turned slow laboratory microscopy into automated on-site quality inspection: training PyTorch U²-Net segmentation models, building a Label Studio + SAM 2.1 active-learning backend that sped up dataset creation by ~10×, and shipping production features across the Ionic/Angular mobile app, web portal, and NestJS API.',
+        'My background combines full-stack software engineering (.NET Core, Angular, Spring Boot, NestJS, Capacitor) with applied machine learning (PyTorch, OpenCV, FPN/U2-Net, ONNX Runtime, SAM 2.1, Bayesian statistics). I focus on shipping reliable systems where accuracy, speed, and usability matter.',
+        'At PartikelART (Oct 2024 - Nov 2026), I turned slow laboratory microscopy into automated on-site quality inspection: training PyTorch FPN (0.8670 val Dice) and U2-Net models on NVIDIA GH200 GPUs, shipping tiled ONNX Runtime WASM + cross-polarization OpenCV metrology (4-12s on iPhone 16 Pro), building Dockerized Label Studio human-in-the-loop pre-annotation backends (SAM 2.1 BF16 & U-Net, ~10x faster dataset creation), and delivering features across the Ionic/Angular mobile app, web portal, and NestJS API.',
         'Alongside industry work, my Master\'s research at TU Dortmund covers Bayesian hierarchical modeling (Stan/brms), simulation-based inference (BayesFlow), and Markov Chain Monte Carlo methods. I care about clean code, practical math, and software that holds up in production.'
     ],
     credentials: [

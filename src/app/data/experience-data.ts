@@ -3,49 +3,48 @@ import { Experience } from "../shared/types/experience-details";
 export const EXPERIENCES: Experience[] = [
   {
     id: 5,
-    role: 'Machine Learning & Software Engineer',
+    role: 'Applied ML & Computer Vision Engineer (Working Student)',
     company: 'PartikelART Solution GmbH',
     company_url: 'https://partikel-art.de/',
     company_logo_url: 'experience/partikelart/PartikelART-Logo.svg',
     logoStyle: 'wide-light',
     summary:
-      'Core ML and software engineer turning slow lab microscopy into automated on-site visual inspection in under 60 seconds: built PyTorch segmentation models (U²-Net), a SAM 2.1 active-learning data platform (~10× faster dataset creation), and full-stack mobile/web apps in an Nx monorepo (Ionic/Angular + NestJS).',
+      'Applied ML, computer vision, and full-stack engineer turning slow lab microscopy into automated on-site inspection in 4-12s (iPhone 16 Pro, <60s SLA): trained PyTorch FPN (0.8670 val Dice) and U2-Net models on NVIDIA GH200 GPUs, shipped tiled ONNX Runtime WASM + cross-polarization OpenCV metrology, and built Dockerized Label Studio (SAM 2.1 / U-Net) pre-annotation (~10x faster).',
     description: [
       {
-        category: 'Computer Vision & Production ML',
+        category: 'Models, GPU Training & Quantization',
         items: [
-          { text: 'Developed, adapted, and optimized PyTorch U²-Net segmentation models for detecting, classifying (metallic, non-metallic, fibers), and measuring microscopic contamination directly on production-floor images, supporting automated on-site analysis in under 60 seconds.' },
-          { text: 'Engineered a real-time OpenCV/TypeScript image-analysis pipeline measuring object size, shape, and surface reflectivity (Feret max/min calipers, maximum inscribed circle, and cross-polarization gloss) to automate industrial cleanliness compliance (VDA 19.1 / ISO 16232) without manual lab review.' },
-          { text: 'Solved hard visual edge cases: extracted true unrolled lengths of curved fibers via Zhang-Suen skeleton thinning (accelerated with precomputed 256-entry lookup tables) and added HSV/value-channel post-processing to recover faint translucent fibers and dark carbon particles missed by neural models.' },
-          { text: 'Built repeatable model evaluation, error-analysis, and documentation workflows to verify precision, recall, and measurement accuracy across releases.' }
+          { text: 'Trained production PyTorch FPN (timm-mobilenetv3_large_100, 4.89M params, 18.74 MiB FP32 ONNX) achieving 0.8670 val Dice and 0.9942 val pixel accuracy (911 train / 228 val 512x512 crops) on Linux NVIDIA GH200 (Hopper, native BF16) GPUs (~8.1-8.9s/epoch, 14.3-15.5 min per 85-epoch run; S3-compatible CLI dataset sync).' },
+          { text: 'Benchmarked 5 FPN variants, U2-Net / U2-NetP (deep supervision + FocalTverskyLoss), Mask R-CNN (Detectron2), SegFormer, and U-Net++ across particle segmentation workloads.' },
+          { text: 'Applied ONNX Runtime graph preprocessing (706 -> 364 nodes) and dynamic QUInt8 ONNX quantization on U2-NetP, cutting model size by -68.5% (4.41 to 1.39 MiB).' }
         ]
       },
       {
-        category: 'Active Learning, Data Engine & MLOps',
+        category: 'Production Edge Inference & OpenCV Metrology',
         items: [
-          { text: 'Independently designed and built an active-learning annotation backend in Label Studio integrating U²-Net pre-labeling, Meta\'s Segment Anything Model (SAM 2.1), and Douglas-Peucker polygon simplification, accelerating training dataset creation by roughly 10×.' },
-          { text: 'Automated data synchronization between Azure Blob Storage, Label Studio, and PyTorch training pipelines so newly reviewed edge cases flowed directly into human-in-the-loop retraining.' },
-          { text: 'Built structured GPU training and side-by-side benchmarking workflows across segmentation architectures (U²-Net and FPN-style models) for reproducible experimentation.' }
+          { text: 'Shipped 512x512 sliding-window tiling (20% overlap, reflection padding) via ONNX Runtime WASM (12 threads, intentionally bypassing WebGL/WebGPU to avoid iOS WebKit JIT hangs), delivering 4-12s end-to-end mobile analysis on iPhone 16 Pro inside the <60s SLA.' },
+          { text: 'Fused neural masks with HSV saturation/value recovery and engineered OpenCV/TypeScript metrology (convex-hull Feret max/min calipers, distance-transform inscribed circles, and dual-shot polarized/non-polarized brightness and gloss metal classification) for VDA 19.1 / ISO 16232 cleanliness analysis.' },
+          { text: 'Extracted true unrolled lengths of curved fibers via 256-entry LUT Zhang-Suen skeletonization with spur pruning, slenderness, and solidity checks.' }
         ]
       },
       {
-        category: 'Full-Stack Product & Performance',
+        category: 'Human-in-the-Loop Labeling, QA & Verification',
         items: [
-          { text: 'Developed and maintained production features across a shared Nx monorepo unifying the Ionic/Angular cross-platform mobile inspection app, customer web portal, and NestJS backend API.' },
-          { text: 'Profiled and eliminated redundant sorting and change-detection work in the interactive inspection view, removing UI lag when rendering and filtering scenes with 3,000+ detected objects.' },
-          { text: 'Contributed to mobile camera/hardware capture integration (Capacitor) and end-to-end data flows connecting on-site imaging devices to cloud storage and inspection reporting.' }
+          { text: 'Built Dockerized Label Studio human-in-the-loop pre-annotation backends integrating SAM 2.1 Hiera-Large (BF16/TF32) interactive brush masks and U-Net approxPolyDP polygon pre-annotation with programmatic Azure Blob Storage sync (~10x faster dataset creation).' },
+          { text: 'Implemented automated CV regression tests up to 4,455 particles/image (+/-1% count, +/-0.01 coverage) alongside OpenCV WASM memory-leak stress checks.' },
+          { text: 'Built ORB/RANSAC and shift-aligned rotational repeatability validation (74.1%-79.7% pairwise overlap across 0/90/180/270 deg) and 9-trap reference optical microscope benchmarking across 9 Illig cleanliness size bins (0-25 um to >1000 um).' }
         ]
       },
       {
-        category: 'Impact, Startup Growth & Teaching',
+        category: 'Full-Stack Product, Startup Award & Teaching',
         items: [
-          { text: 'Hired directly after presenting my TU Dortmund Industrial Data Science 2 proof of concept to the founder; went on to serve as a core AI and software contributor as PartikelART won 1st Place (Wilo-Foundation) and the TU capital VC Seed Special Prize at the TU Start-up Award 2025.' },
-          { text: 'Delivered core ML, computer vision, and full-stack software capabilities for an industrial visual quality-inspection platform used in real automotive manufacturing, including by lead OEM client BMW.' },
-          { text: 'Co-delivered an invited guest lecture for the M.Sc. Industrial Data Science 1 course at TU Dortmund on moving computer vision models from research notebooks into production software.' }
+          { text: 'Shipped production features across a shared Nx monorepo unifying the Ionic/Angular/Capacitor mobile inspection app, customer web portal, and NestJS API; eliminated UI lag on dense 3,000+ particle scenes via contour-hash measurement memoization.' },
+          { text: 'Hired directly after presenting my TU Dortmund Industrial Data Science 2 PoC to the co-founder; contributed core ML and software engineering as PartikelART won 1st Place (Wilo-Foundation) and the TU capital VC Seed Special Prize at TU Start-up Award 2025, earning an unreserved Managing Director reference letter.' },
+          { text: 'Delivered core ML, computer vision, and full-stack capabilities for an automotive & industrial inspection platform (including lead OEM client BMW) and co-delivered an invited guest lecture for M.Sc. Industrial Data Science 1 at TU Dortmund.' }
         ]
       }
     ],
-    duration: 'Oct 2024 – Nov 2026',
+    duration: 'Oct 2024 - Nov 2026',
     location: 'Dortmund, Germany · On-site',
     documents: [
       {
